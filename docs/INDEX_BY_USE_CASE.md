@@ -1,8 +1,10 @@
 # Index by Use Case
 
-This index helps you find the right skills to read based on the task you are performing.
+This index helps you find the right topics to read for a task. A topic is a file under a skill's `references/` folder. Topics of
+`java-develop` cover design, implementation and tests; `java-review` covers reviews and refactoring; `java-operate` covers
+delivery and operations. [`REGISTRY.md`](./REGISTRY.md) shows which skill holds each topic.
 
-| If you want to... | Read these skills (in order) |
+| If you want to... | Read these topics (in order) |
 | :--- | :--- |
 | **Start a new microservice** | `project-types`, `create-repo`, `ci`, `github-actions-ci` (instead of `ci` on GitHub), `cd`, `code-structure`, `spring-boot-conventions`, `api-design`, `exception-handling`, `health-indicator`, `observability`, `unit-tests`, `component-tests`, `static-analysis`, `documentation-and-adr`, `context-maintenance` |
 | **Add a new REST endpoint** | `api-design`, `openapi-first-codegen`, `response-layout` (`?layout=`), `response-mapper` (versions / projections), `code-structure` (Pattern C), `exception-handling`, `permissions`, `input-validation`, `unit-tests`, `component-tests` |
@@ -21,21 +23,21 @@ This index helps you find the right skills to read based on the task you are per
 | **Long-running operation / feature toggle** | `async-api-patterns`, `feature-flags` |
 | **Refactor large classes** | `refactoring-playbook`, `domain-modeling`, `code-structure` (Patterns A, B, C) |
 | **Implement authorization** | `permissions`, `api-design` (URL conventions), `component-tests` |
-| **Split work across subagents** | `parallel-delegation`, `unit-tests`, `quality-review` |
-| **Prepare a branch for review / cut a release** | `git-commit-conventions`, `quality-review`, `release-versioning`, `ci` |
+| **Split work across subagents** | `parallel-delegation`, `unit-tests`, `java-review` |
+| **Prepare a branch for review / cut a release** | `git-commit-conventions`, `java-review`, `release-versioning`, `ci` |
 
 ## How to use this catalogue
 
 1. Locate your **Use Case** in the table above.
-2. Read the **Skills** listed in the right column, from left to right.
+2. Read the **topics** listed in the right column, from left to right.
 3. Follow the **Recipes** in `BACKEND_GUILD.md` for specific implementation steps.
 4. Use the templates linked in each skill's `Templates` section as a starting point.
 5. Apply the **Non-negotiables** from `BACKEND_GUILD.md` §4 to your PR.
 
 ## Other languages and cross-cutting tasks
 
-The table above is the Java / Spring Boot map. Install `ai-toolkit-<lang>`; its `*-design` plugin
-injects a routing table at session start.
+The table above is the Java / Spring Boot map. Install `ai-toolkit-<lang>`; it injects a
+routing table at session start. Topics live in `python-develop` / `python-operate` and `react-native-develop` / `react-native-operate`.
 
 | If you want to… | Python | React Native |
 | :--- | :--- | :--- |
@@ -50,7 +52,7 @@ injects a routing table at session start.
 | **CI and release** | `python-ci`, `python-cd`, `python-graceful-shutdown` | `react-native-ci`, `react-native-app-config-and-updates` |
 | **Logs, traces, crashes** | `python-observability` | `react-native-observability` |
 
-| Any language | Skills |
+| Any language | Topics (in `completion-gate`, `delivery-workflow` and `project-docs`) |
 | :--- | :--- |
 | **Finish a task (definition of done)** | `completion-gate`, `code-hygiene`, `sonar-quality-gate` |
 | **Commit / PR / release** | `git-commit-conventions`, `pr-description`, `release-versioning` |

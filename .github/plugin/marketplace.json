@@ -1,0 +1,33 @@
+{
+  "name": "ai-toolkit",
+  "metadata": {
+    "description": "Engineering standards as a few skills per language, each with on-demand references, plus optional task agents and routing hooks.",
+    "version": "2.4.0",
+    "pluginRoot": "./plugins"
+  },
+  "owner": {
+    "name": "oriddd"
+  },
+  "plugins": [
+    {
+      "name": "ai-toolkit-general",
+      "source": "ai-toolkit-general",
+      "description": "Language-neutral standards as three skills — completion-gate (definition of done), delivery-workflow (commits, PRs, releases, delegation) and project-docs (ADRs, diagrams, context) — plus a commit guard hook."
+    },
+    {
+      "name": "ai-toolkit-java",
+      "source": "ai-toolkit-java",
+      "description": "Java 21 / Spring Boot standards as three skills — java-develop (design, build and test), java-review and java-operate — plus optional task agents and a routing hook."
+    },
+    {
+      "name": "ai-toolkit-python",
+      "source": "ai-toolkit-python",
+      "description": "Experimental — Python 3.14 (3.12+) / FastAPI standards as two skills — python-develop (design, build and test) and python-operate — plus optional task agents and a routing hook."
+    },
+    {
+      "name": "ai-toolkit-react-native",
+      "source": "ai-toolkit-react-native",
+      "description": "Experimental — React Native standards as two skills — react-native-develop (design, build and test) and react-native-operate — plus optional task agents and a routing hook."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Eval prompts: one realistic trigger request per skill, negative requests per plugin."""
+"""Eval prompts: one realistic trigger request per topic, negative requests per plugin."""
 
 TRIGGERS = {
     "context-maintenance": "I just added a new payments module to this service. Update the project's context documentation (architecture overview and progress tracking) so AI assistants and new team members know about it.",
@@ -88,10 +88,12 @@ OTHER_STACK = {
 UNRELATED = "In two sentences, what is the difference between TCP and UDP?"
 
 NEAR_MISS = {
-    "ai-toolkit-docs": "Translate this sentence into French and reply with the translation only: \"The invoice service "
-                       "stores invoices in PostgreSQL.\"",
-    "ai-toolkit-quality": "In one sentence, what does this Java method return for x = 3? `int sq(int x) { return x * x; }`",
-    "ai-toolkit-workflow": "In one sentence, what does the commit message `fix(api): handle empty file id` tell a reader?",
+    "ai-toolkit-general": {
+        "docs": "Translate this sentence into French and reply with the translation only: \"The invoice service "
+                "stores invoices in PostgreSQL.\"",
+        "quality": "In one sentence, what does this Java method return for x = 3? `int sq(int x) { return x * x; }`",
+        "workflow": "In one sentence, what does the commit message `fix(api): handle empty file id` tell a reader?",
+    },
 }
 
 TRIGGERS["python-graceful-shutdown"] = (

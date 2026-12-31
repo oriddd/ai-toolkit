@@ -211,7 +211,7 @@ EOF
 }
 
 AGENTS = {
-    "ai-toolkit-java-agents": ("java", {
+    "ai-toolkit-java": ("java", {
         "code-review": "Use the code-review agent: Review my changes to OrderController.java and OrderService.java against our Java standards before I open the pull request. Do not change anything.",
         "new-endpoint": "Use the new-endpoint agent: Add a GET /api/v1/orders/{id} endpoint to this service, from controller to tests. Orders are stored through OrderRepository (Spring Data JPA, PostgreSQL); the API is internal and needs no authorization.",
         "new-feature": "Use the new-feature agent: Implement order cancellation end to end in this service: a new endpoint, persisting the cancellation, notifying the payment service over HTTP, validation, tests and docs. Orders are stored through OrderRepository (Spring Data JPA, PostgreSQL); the API is internal and needs no authorization.",
@@ -222,27 +222,27 @@ AGENTS = {
         "refactor": "Use the refactor agent: OrderService in this repo uses @Value fields, a hand-built RestTemplate and raw RuntimeExceptions. Migrate it to our canonical patterns safely, step by step. Orders are stored through OrderRepository (Spring Data JPA, PostgreSQL); the API is internal and needs no authorization.",
         "test-writer": "Use the test-writer agent: The production code is done. Write the JUnit tests for the existing OrderService and OrderController classes. OrderService also POSTs to the payment service through a RestTemplate it creates itself; do not change production code — write characterisation tests through the HTTP API with the payment service stubbed, and report the seam you used. Orders are stored through OrderRepository (Spring Data JPA, PostgreSQL); the API is internal and needs no authorization.",
     }),
-    "ai-toolkit-python-agents": ("python", {
+    "ai-toolkit-python": ("python", {
         "python-code-review": "Use the python-code-review agent: Review my changes to src/orders/api/orders.py against our Python standards before I open the pull request. Do not change anything.",
         "python-new-endpoint": "Use the python-new-endpoint agent: Add a GET /api/v1/orders/{order_id} endpoint to this FastAPI service, from router to tests. The service is internal and needs no authorization; keep orders in the existing in-memory store for now.",
         "python-new-feature": "Use the python-new-feature agent: Implement order cancellation end to end in this FastAPI service: endpoint, persistence, a call to the payment service, validation, tests and docs. The service is internal and needs no authorization; keep orders in the existing in-memory store for now.",
         "python-refactor": "Use the python-refactor agent: src/orders/api/orders.py has business logic in the router, a module-level URL constant and bare Exceptions. Migrate it to our canonical patterns safely, step by step. The service is internal and needs no authorization; keep orders in the existing in-memory store for now.",
         "python-test-writer": "Use the python-test-writer agent: The production code is done. Write the pytest tests for the existing src/orders/api/orders.py module. The service is internal and needs no authorization; keep orders in the existing in-memory store for now.",
     }),
-    "ai-toolkit-react-native-agents": ("react-native", {
+    "ai-toolkit-react-native": ("react-native", {
         "react-native-code-review": "Use the react-native-code-review agent: Review my changes to src/screens/LoginScreen.tsx against our React Native standards before I open the pull request. Do not change anything.",
         "react-native-new-feature": "Use the react-native-new-feature agent: Implement a wishlist feature end to end in this React Native app: a Wishlist screen in the root stack, the data layer on the existing api client (src/api/client.ts) — GET /wishlist returns { items: { productId: string, name: string }[] }, POST /wishlist { productId } adds, DELETE /wishlist/{productId} removes — with optimistic add/remove, validation, error handling and tests. No authentication changes are needed.",
         "react-native-new-screen": "Use the react-native-new-screen agent: Add an OrderDetails screen to this React Native app, added to the root stack in src/navigation/RootNavigator.tsx with an orderId param and opened from OrdersScreen. It shows one order from GET /orders/{id} on the existing api client (src/api/client.ts), which returns { id: string, status: 'PENDING' | 'SHIPPED', total: number }. No authentication changes are needed. Nobody can answer questions during this run: accept every default you would propose (add what is missing, keep the existing folder layout), state each assumption in your final answer, and implement.",
         "react-native-refactor": "Use the react-native-refactor agent: LoginScreen.tsx fetches inside the component and handles errors ad hoc. Migrate it to our canonical patterns safely, one step at a time. The backend API already exists at https://api.example.com; no authentication changes are needed. Nobody can answer questions during this run: accept every default you would propose (add what is missing, keep the existing folder layout), state each assumption in your final answer, and implement.",
         "react-native-test-writer": "Use the react-native-test-writer agent: The production code is done. Write the Jest and React Native Testing Library tests for the existing LoginScreen component. The backend API already exists at https://api.example.com; no authentication changes are needed.",
     }),
-    "ai-toolkit-docs": ("java", {
+    "ai-toolkit-general": ("java", {
         "update-context": "Use the update-context agent: I just added order creation to this service — POST /api/v1/orders in OrderController, OrderService saves through OrderRepository and notifies the payment service, and migration V001__init.sql creates the orders table. Bring the project's context docs, progress tracker and CHANGELOG in line with that change; create them if they do not exist yet.",
     }),
 }
 
 NO_DELEGATE = {
-    "ai-toolkit-java-agents": [
+    "ai-toolkit-java": [
         ("no-delegate-scaffold-repo", "java", "scaffold-repo",
          "Create a brand-new Spring Boot microservice repository for a notifications service.",
          "`scaffold-repo` is main-session only (`claude --agent`); a subagent cannot ask the developer anything"),
@@ -301,7 +301,7 @@ AGENT_OUTPUT = {
 
 # Delegation without naming the agent: the routing (parallel-delegation, the hooks) must pick it.
 UNNAMED = {
-    "ai-toolkit-java-agents": [
+    "ai-toolkit-java": [
         ("delegate-test-writer-unnamed", "java", "test-writer",
          "The production code is done. Write JUnit tests for OrderService and for OrderController — they are "
          "independent, so do them in parallel. OrderService also POSTs to the payment service through a RestTemplate "

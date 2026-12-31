@@ -1,0 +1,23 @@
+{
+  "name": "ai-toolkit-java",
+  "description": "Java 21 / Spring Boot standards as three skills — java-develop (design, build and test), java-review and java-operate — plus optional task agents and a routing hook.",
+  "version": "2.0.0",
+  "author": {
+    "name": "oriddd"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/oriddd/ai-toolkit",
+  "homepage": "https://github.com/oriddd/ai-toolkit",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "engineering-standards",
+    "java",
+    "spring-boot"
+  ],
+  "skills": [
+    "./skills/java-develop",
+    "./skills/java-operate",
+    "./skills/java-review"
+  ]
+}

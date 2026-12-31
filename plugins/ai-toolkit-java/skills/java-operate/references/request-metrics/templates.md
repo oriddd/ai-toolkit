@@ -1,0 +1,17 @@
+# Request Metrics Skill — Shipped templates
+
+Part of the [`request-metrics`](../request-metrics.md) skill. Section numbers and headings are stable; other skills cite them.
+
+## 13. Templates
+
+The whole stack is shipped and rendered into a service by `tools/render-java-proof.sh`, which runs the tests below under
+the unit, JaCoCo and PIT gates. Package layout as in request-metrics.md §1 (`monitor/`, `monitor/parser/`, `monitor/recorder/`).
+The templates differ from the prose snippets only where a gate required it (no dead null checks, two literal URI patterns
+instead of one regex with an optional group, which SpotBugs reports as ReDoS).
+
+- Core: [`MonitoringConstants`](../../assets/request-metrics/MonitoringConstants.java.tmpl), [`MonitoringConfig`](../../assets/request-metrics/MonitoringConfig.java.tmpl), [`MetricsFilter`](../../assets/request-metrics/MetricsFilter.java.tmpl), [`MetricsTagsHelper`](../../assets/request-metrics/MetricsTagsHelper.java.tmpl), [`MetricsTimerHelper`](../../assets/request-metrics/MetricsTimerHelper.java.tmpl), [`ClientIdCaptureInterceptor`](../../assets/request-metrics/ClientIdCaptureInterceptor.java.tmpl) + [`MonitoringWebConfig`](../../assets/request-metrics/MonitoringWebConfig.java.tmpl).
+- Parsers: [`MetricNameResolver`](../../assets/request-metrics/MetricNameResolver.java.tmpl), [`RequestMethodParser`](../../assets/request-metrics/RequestMethodParser.java.tmpl), [`ResponseStatusParser`](../../assets/request-metrics/ResponseStatusParser.java.tmpl), [`ClientIdParser`](../../assets/request-metrics/ClientIdParser.java.tmpl) (needs `spring-boot-starter-oauth2-resource-server`), [`ExportFormatParser`](../../assets/request-metrics/ExportFormatParser.java.tmpl).
+- Recorders: [`MetricsRecorder`](../../assets/request-metrics/MetricsRecorder.java.tmpl), [`MetricsRecorderRegistry`](../../assets/request-metrics/MetricsRecorderRegistry.java.tmpl), example [`InvoiceMetricsRecorder`](../../assets/request-metrics/InvoiceMetricsRecorder.java.tmpl) (timer `orders.invoices.requests`, tags `requestMethod`, `responseStatus`, `clientId`, `format`). Rename the example metric, pattern and recorder for each use case.
+- Tests: [`ParsersTest`](../../assets/request-metrics/ParsersTest.java.tmpl), [`MetricNameResolverTest`](../../assets/request-metrics/MetricNameResolverTest.java.tmpl), [`MetricsFilterTest`](../../assets/request-metrics/MetricsFilterTest.java.tmpl) (500 on an escaped exception, async completion, recording failures swallowed), [`MetricsStackTest`](../../assets/request-metrics/MetricsStackTest.java.tmpl) (`SimpleMeterRegistry`: Timer name, tags, SLO buckets, duplicate recorders refused).
+- Component and slice tests: [`RequestMetricsComponentTest`](../../assets/request-metrics/RequestMetricsComponentTest.java.tmpl) (full context, `@AutoConfigureObservability`, asserts the Timer name and the camelCase tags on the real `MeterRegistry`) and [`RequestMetricsSecurityTest`](../../assets/request-metrics/RequestMetricsSecurityTest.java.tmpl) (production `SecurityConfig`: the `azp` claim becomes the `clientId` tag; a 401 is still recorded because the filter runs before Spring Security).
+- Slice tests of other skills (`SecurityTest`, `ProductionSecurityChainTest`, CORS and header tests) mock `MetricNameResolver`, `MetricsRecorderRegistry` and `ClientIdParser` because the filter, the interceptor and the web configurer are part of every `@WebMvcTest`.

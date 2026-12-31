@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking: 80 skills in 22 plugins become 10 skills in 4 plugins (2026-12-30)
+
+- Every old skill is now a topic in `references/<topic>.md` of a broader skill. Content moved without trimming. Old-to-new names and
+  upgrade steps: `docs/MIGRATION-3.0.md`.
+- Development and testing share one skill per language (`java-develop`, `python-develop`, `react-native-develop`).
+- Plugins are `ai-toolkit-java`, `ai-toolkit-python`, `ai-toolkit-react-native` and `ai-toolkit-general`; agents and hooks are included.
+- New: GitHub Copilot manifests (`.github/plugin/`), `docs/IMPORTING.md` for copying skills into other marketplaces, and
+  `tools/catalogue.json` as the single source of topic metadata, which generates the topic table in every `SKILL.md`.
+- Trigger and behaviour evals also check that the topic's file was read, not only that the skill loaded.
+
 ### Reverted risky changes from the change ledger (2026-11-18)
 
 - Layering: every controller endpoint calls exactly one `Operation` again (`code-structure`, golden-path #3, `PATTERN_SELECTION_GUIDE`); a use case with nothing to orchestrate gets a thin Operation over one Service.

@@ -3,7 +3,7 @@
 #   bash tools/test-hooks.sh
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GUARD="$ROOT/plugins/ai-toolkit-workflow/hooks/guard-git.sh"
+GUARD="$ROOT/plugins/ai-toolkit-general/hooks/guard-git.sh"
 fail=0
 mk_json() {
   local in out
@@ -144,7 +144,7 @@ rm -rf "$HD"
 
 # commit-msg hook from git-commit-conventions/SKILL.md, extracted and run under dash and bash
 CM="$(mktemp -d)"
-python3 - "$ROOT/plugins/ai-toolkit-workflow/skills/git-commit-conventions/SKILL.md" > "$CM/commit-msg.sh" <<'PYEOF'
+python3 - "$ROOT/plugins/ai-toolkit-general/skills/delivery-workflow/references/git-commit-conventions.md" > "$CM/commit-msg.sh" <<'PYEOF'
 import re, sys
 for block in re.findall(r"```bash\n(.*?)```", open(sys.argv[1], encoding="utf-8").read(), re.S):
     if "scripts/commit-msg.sh" in block:
@@ -192,7 +192,7 @@ rm -rf "$CM"
 [ $fail -eq 0 ] && echo "commit-msg hook OK"
 
 # session-start: routing + stale-copy warning; remove-old-copies is a safe dry run / backup
-WF="$ROOT/plugins/ai-toolkit-workflow"
+WF="$ROOT/plugins/ai-toolkit-general"
 H1="$(mktemp -d)"; H2="$(mktemp -d)"; SSERR="$(mktemp)"
 mkdir -p "$H1/.claude/skills/code-structure" "$H1/.claude/agents"; printf -- '---\nname: code-structure\ntier: must\n---\n' > "$H1/.claude/skills/code-structure/SKILL.md"; printf '# Agent: Pre-PR Code Review\n> **Purpose:** x\n' > "$H1/.claude/agents/code-review.md"
 mkdir -p "$H1/.claude/skills/ci"; printf -- '---\nname: ci\ndescription: my own CI skill\n---\n' > "$H1/.claude/skills/ci/SKILL.md"
@@ -232,7 +232,7 @@ while IFS=$'\t' read -r plugin event command; do
   expanded="${command//\$\{CLAUDE_PLUGIN_ROOT\}/$plugin}"
   out="$(printf '{"tool_input":{"command":"ls"}}' | CLAUDE_PROJECT_DIR="$wire/proj" CLAUDE_PLUGIN_ROOT="$plugin" sh -c "$expanded" 2>"$wire/err")"; rc=$?
   { [ $rc -eq 0 ] && [ ! -s "$wire/err" ]; } || { echo "FAIL (hook wiring $event): $plugin -> rc=$rc stderr=[$(cat "$wire/err")]"; fail=1; }
-  if [ "$event" = SessionStart ] && [ -z "$out" ] && [[ "$plugin" == *workflow ]]; then echo "FAIL: workflow SessionStart printed nothing"; fail=1; fi
+  if [ "$event" = SessionStart ] && [ -z "$out" ] && [[ "$plugin" == *general ]]; then echo "FAIL: general SessionStart printed nothing"; fail=1; fi
 done < "$wire/cmds.txt"
 [ "$wired" -ge 5 ] || { echo "FAIL: expected >= 5 registered hooks, found $wired"; fail=1; }
 rm -rf "$wire"
@@ -246,27 +246,27 @@ check_detect() { # plugin touchcmd expect(yes|no) label
   if [ "$3" = yes ] && [ -z "$out" ]; then echo "FAIL (should route): $1 $4"; fail=1; fi
   if [ "$3" = no ]  && [ -n "$out" ]; then echo "FAIL (should be silent): $1 $4"; fail=1; fi
 }
-check_detect ai-toolkit-java-design 'touch pom.xml' yes pom.xml
-check_detect ai-toolkit-java-design 'touch build.gradle.kts' yes build.gradle.kts
-check_detect ai-toolkit-java-design 'touch settings.gradle' yes settings.gradle
-check_detect ai-toolkit-java-design 'touch package.json' no package.json
-check_detect ai-toolkit-java-design 'mkdir -p services/billing && touch services/billing/pom.xml' yes monorepo-services
-check_detect ai-toolkit-java-design 'mkdir -p backend && touch backend/build.gradle.kts' yes monorepo-subdir
-check_detect ai-toolkit-java-design 'mkdir -p node_modules/x && touch node_modules/x/pom.xml' no node_modules-only
-check_detect ai-toolkit-java-design ':' yes empty-dir
-check_detect ai-toolkit-java-design 'git init -q . && touch README.md .gitignore' yes empty-repo-with-readme
-check_detect ai-toolkit-java-design 'mkdir -p src && touch src/main.go' no unrelated-project
-check_detect ai-toolkit-python-design 'touch pyproject.toml' yes pyproject.toml
-check_detect ai-toolkit-python-design 'touch requirements-dev.txt' yes requirements-dev.txt
-check_detect ai-toolkit-python-design 'touch Pipfile' yes Pipfile
-check_detect ai-toolkit-python-design 'touch setup.cfg' yes setup.cfg
-check_detect ai-toolkit-python-design 'touch pom.xml' no pom.xml
-check_detect ai-toolkit-python-design 'touch pom.xml && mkdir -p docs && touch docs/requirements.txt docs/index.md' no java-repo-with-mkdocs-requirements
-check_detect ai-toolkit-python-design 'mkdir -p tools && touch tools/requirements.txt tools/run.py' yes subdir-with-python-code
-check_detect ai-toolkit-python-design 'mkdir -p services/api && touch services/api/pyproject.toml' yes monorepo-services
-check_detect ai-toolkit-react-native-design "echo '{\"dependencies\":{\"react-native\":\"0.76\"}}' > package.json" yes react-native
-check_detect ai-toolkit-react-native-design "echo '{\"dependencies\":{\"react\":\"18\"}}' > package.json" no react-only
-check_detect ai-toolkit-react-native-design "echo '{\"dependencies\":{\"react-native-svg\":\"1\"}}' > package.json" no react-native-svg-only
+check_detect ai-toolkit-java 'touch pom.xml' yes pom.xml
+check_detect ai-toolkit-java 'touch build.gradle.kts' yes build.gradle.kts
+check_detect ai-toolkit-java 'touch settings.gradle' yes settings.gradle
+check_detect ai-toolkit-java 'touch package.json' no package.json
+check_detect ai-toolkit-java 'mkdir -p services/billing && touch services/billing/pom.xml' yes monorepo-services
+check_detect ai-toolkit-java 'mkdir -p backend && touch backend/build.gradle.kts' yes monorepo-subdir
+check_detect ai-toolkit-java 'mkdir -p node_modules/x && touch node_modules/x/pom.xml' no node_modules-only
+check_detect ai-toolkit-java ':' yes empty-dir
+check_detect ai-toolkit-java 'git init -q . && touch README.md .gitignore' yes empty-repo-with-readme
+check_detect ai-toolkit-java 'mkdir -p src && touch src/main.go' no unrelated-project
+check_detect ai-toolkit-python 'touch pyproject.toml' yes pyproject.toml
+check_detect ai-toolkit-python 'touch requirements-dev.txt' yes requirements-dev.txt
+check_detect ai-toolkit-python 'touch Pipfile' yes Pipfile
+check_detect ai-toolkit-python 'touch setup.cfg' yes setup.cfg
+check_detect ai-toolkit-python 'touch pom.xml' no pom.xml
+check_detect ai-toolkit-python 'touch pom.xml && mkdir -p docs && touch docs/requirements.txt docs/index.md' no java-repo-with-mkdocs-requirements
+check_detect ai-toolkit-python 'mkdir -p tools && touch tools/requirements.txt tools/run.py' yes subdir-with-python-code
+check_detect ai-toolkit-python 'mkdir -p services/api && touch services/api/pyproject.toml' yes monorepo-services
+check_detect ai-toolkit-react-native "echo '{\"dependencies\":{\"react-native\":\"0.76\"}}' > package.json" yes react-native
+check_detect ai-toolkit-react-native "echo '{\"dependencies\":{\"react\":\"18\"}}' > package.json" no react-only
+check_detect ai-toolkit-react-native "echo '{\"dependencies\":{\"react-native-svg\":\"1\"}}' > package.json" no react-native-svg-only
 rm -rf "$tmp"
 [ $fail -eq 0 ] && echo "detectors OK" || echo "HOOK TESTS FAILED"
 exit $fail

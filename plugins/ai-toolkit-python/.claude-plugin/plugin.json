@@ -1,7 +1,7 @@
 {
   "name": "ai-toolkit-python",
-  "description": "Experimental — Python 3.14 (3.12+) / FastAPI — installs the whole Python toolkit: design, build, quality and ops skills plus the neutral workflow, docs and quality plugins. Task agents (`ai-toolkit-python-agents`) stay optional.",
-  "version": "1.1.0",
+  "description": "Experimental — Python 3.14 (3.12+) / FastAPI standards as two skills — python-develop (design, build and test) and python-operate — plus optional task agents and a routing hook.",
+  "version": "2.0.0",
   "author": {
     "name": "oriddd"
   },
@@ -12,15 +12,10 @@
     "claude-code",
     "skills",
     "engineering-standards",
-    "meta",
-    "python"
+    "python",
+    "fastapi"
   ],
   "dependencies": [
-    "ai-toolkit-python-design",
-    "ai-toolkit-python-build",
-    "ai-toolkit-python-quality",
-    "ai-toolkit-python-ops",
-    "ai-toolkit-workflow",
-    "ai-toolkit-docs"
+    "ai-toolkit-general"
   ]
 }

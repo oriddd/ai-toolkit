@@ -17,11 +17,12 @@ import sys
 FENCE = re.compile(r"^```([A-Za-z0-9_+-]*)[ \t]*\n(.*?)^```[ \t]*$", re.S | re.M)
 
 
-def plugin_file(root, skill, rel="SKILL.md"):
-    hits = glob.glob(os.path.join(root, "plugins", "*", "skills", skill, rel))
-    if len(hits) != 1:
-        sys.exit(f"extract: expected exactly one {skill}/{rel}, found {len(hits)}")
-    return hits[0]
+def plugin_file(root, topic, rel=None):
+    """A React Native topic file, or one of its deep dives (`rel`)."""
+    with open(os.path.join(root, "tools", "catalogue.json"), encoding="utf-8") as fh:
+        meta = json.load(fh)[topic]
+    refs = os.path.join(root, "plugins", meta["plugin"], "skills", meta["skill"], "references")
+    return os.path.join(refs, topic, rel) if rel else os.path.join(refs, topic + ".md")
 
 
 def fences(path):
@@ -55,7 +56,7 @@ def render(root, app):
     unit = plugin_file(root, "react-native-unit-tests")
     e2e = plugin_file(root, "react-native-e2e-tests")
     structure = plugin_file(root, "react-native-code-structure")
-    setup = plugin_file(root, "react-native-code-structure", "references/expo-template-setup.md")
+    setup = plugin_file(root, "react-native-code-structure", "expo-template-setup.md")
 
     write(app, "eslint.config.mjs", block(static, "// eslint.config.mjs", "js"))
     write(app, ".prettierrc.json", block(static, '{ "singleQuote"', "json"))
@@ -91,7 +92,7 @@ def render(root, app):
 
 
 def steps(root):
-    setup = plugin_file(root, "react-native-code-structure", "references/expo-template-setup.md")
+    setup = plugin_file(root, "react-native-code-structure", "expo-template-setup.md")
     print(block(setup, "rm -rf src/components", "sh").replace("\\\n", " "))
 
 
@@ -112,7 +113,7 @@ def drift(root, app):
                 rendered[os.path.relpath(full, src)] = normalise(fh.read())
     checked = matched = 0
     misses = []
-    for path in sorted(glob.glob(os.path.join(root, "plugins", "ai-toolkit-react-native-*", "skills", "*", "**", "*.md"), recursive=True)):
+    for path in sorted(glob.glob(os.path.join(root, "plugins", "ai-toolkit-react-native", "skills", "*", "**", "*.md"), recursive=True)):
         for lang, body in fences(path):
             if lang not in ("ts", "tsx"):
                 continue

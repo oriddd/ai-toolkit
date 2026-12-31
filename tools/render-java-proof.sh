@@ -108,11 +108,8 @@ put() {
   echo "$1|${dir#$TARGET/}/$name" >> "$MANIFEST"
 }
 
-BUILD="ai-toolkit-java-build/skills"
-DESIGN="ai-toolkit-java-design/skills"
-OPS="ai-toolkit-java-ops/skills"
-QUALITY="ai-toolkit-java-quality/skills"
-SCAFFOLD="ai-toolkit-java-scaffold/skills"
+DEVELOP="ai-toolkit-java/skills/java-develop"
+OPERATE="ai-toolkit-java/skills/java-operate"
 
 # ---------------------------------------------------------------- pom + build config
 python3 - "$ROOT" "$TARGET" "$BASE_PACKAGE" "$BOOT_VERSION" <<'PY'
@@ -140,8 +137,8 @@ def fences(path, lang):
             current.append(line)
     return blocks
 
-pom = sub((plugins / "ai-toolkit-java-ops/skills/ci/templates/pom.xml.tmpl").read_text())
-static = "ai-toolkit-java-quality/skills/static-analysis/SKILL.md"
+pom = sub((plugins / "ai-toolkit-java/skills/java-operate/assets/ci/pom.xml.tmpl").read_text())
+static = "ai-toolkit-java/skills/java-develop/references/static-analysis.md"
 blocks = fences(static, "xml")
 wiring = next(b for b in blocks if "<build>" in b and "spotless-maven-plugin" in b)
 plugin_list = re.search(r"<plugins>\n(.*)</plugins>", wiring, re.S).group(1)
@@ -193,96 +190,96 @@ exclude = next(b for b in blocks if "<FindBugsFilter>" in b)
 jvm = next(b for b in fences(static, "") if b.startswith("--add-exports"))
 (t / ".mvn").mkdir(exist_ok=True)
 (t / ".mvn" / "jvm.config").write_text(jvm.strip() + "\n")
-lombok = next(b for b in fences("ai-toolkit-java-ops/skills/ci/SKILL.md", "properties") if "addLombokGeneratedAnnotation" in b)
+lombok = next(b for b in fences("ai-toolkit-java/skills/java-operate/references/ci.md", "properties") if "addLombokGeneratedAnnotation" in b)
 (t / "lombok.config").write_text(lombok)
 PY
 
 # ---------------------------------------------------------------- templates, skill by skill
-put "$DESIGN/code-structure/templates/Application.java.tmpl"
+put "$DEVELOP/assets/code-structure/Application.java.tmpl"
 mv "$TARGET/src/main/java/$BASE_PATH/Application.java" "$TARGET/src/main/java/$BASE_PATH/OrdersApplication.java"
-put "$DESIGN/code-structure/templates/ArchitectureTest.java.tmpl"
+put "$DEVELOP/assets/code-structure/ArchitectureTest.java.tmpl"
 
 for t in BadRequestException BaseDomainException ConflictException DependencyException ForbiddenException NotFoundException \
          TooManyRequestsException UnavailableException UnsupportedApiVersionException ExceptionMessages GlobalExceptionHandler \
          ExceptionHierarchyTest ExceptionMessagesTest GlobalExceptionHandlerTest; do
-  put "$BUILD/exception-handling/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/exception-handling/$t.java.tmpl"
 done
 
 for t in CallerContext CallerContextResolver SpringSecurityCallerContextResolver PermissionsProperties ScopeBasedPermissionsCheck \
          PermissionsCheckStrategy PermissionsHandler PermissionsRegistry SecurityConfig ProblemDetailSecurityHandler \
          IdentityProviderUnavailableFilter PermissionsHandlerTest PermissionsRegistryTest ScopeBasedPermissionsCheckTest \
          SpringSecurityCallerContextResolverTest ProblemDetailSecurityHandlerTest IdentityProviderUnavailableFilterTest; do
-  put "$BUILD/permissions/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/permissions/$t.java.tmpl"
 done
 
 for t in BaseEntity AuditConfig SecurityAuditorAware ExampleSpecifications BaseEntityTest ExampleSpecificationsTest SecurityAuditorAwareTest; do
-  put "$BUILD/persistence/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/persistence/$t.java.tmpl"
 done
 
 for t in OutboxEntity OutboxRepository OutboxProperties OutboxWriter OutboxMarker OutboxRelay IdempotentConsumer DlqHandler KafkaConfig \
          ShedLockConfig OutboxWriterTest OutboxMarkerTest OutboxRelayTest IdempotentConsumerTest DlqHandlerTest; do
-  put "$BUILD/messaging/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/messaging/$t.java.tmpl"
 done
 
 for t in CachePort CacheKey CacheClient CacheClientConfig CacheEntryConverter CacheEntryResponse HttpCacheAdapter HttpCacheProperties \
          CacheKeyTest CacheClientTest CacheEntryConverterTest HttpCacheAdapterTest; do
-  put "$BUILD/external-client/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/external-client/$t.java.tmpl"
 done
 
 for t in AbstractReadinessIndicator HealthIndicator ReadinessClientConfig ReadinessProperties HealthIndicatorTest ReadinessGroupComponentTest; do
-  put "$OPS/health-indicator/templates/$t.java.tmpl"
+  put "$OPERATE/assets/health-indicator/$t.java.tmpl"
 done
 mv "$TARGET/src/main/java/$BASE_PATH/health/indicator/HealthIndicator.java" "$TARGET/src/main/java/$BASE_PATH/health/indicator/InventoryHealthIndicator.java"
 mv "$TARGET/src/test/java/$BASE_PATH/health/indicator/HealthIndicatorTest.java" "$TARGET/src/test/java/$BASE_PATH/health/indicator/InventoryHealthIndicatorTest.java"
 mv "$TARGET/src/main/java/$BASE_PATH/health/config/ReadinessProperties.java" "$TARGET/src/main/java/$BASE_PATH/health/config/InventoryReadinessProperties.java"
 
-put "$QUALITY/component-tests/templates/ComponentTestConfiguration.java.tmpl"
-put "$QUALITY/component-tests/templates/SecurityTest.java.tmpl"
+put "$DEVELOP/assets/component-tests/ComponentTestConfiguration.java.tmpl"
+put "$DEVELOP/assets/component-tests/SecurityTest.java.tmpl"
 mv "$TARGET/src/test/java/$BASE_PATH/security/SecurityTest.java" "$TARGET/src/test/java/$BASE_PATH/security/InvoiceControllerSecurityTest.java"
-put "$QUALITY/component-tests/templates/ProductionSecurityChainTest.java.tmpl"
+put "$DEVELOP/assets/component-tests/ProductionSecurityChainTest.java.tmpl"
 
 for t in FieldKeyProvider EncryptionProperties PropertiesFieldKeyProvider EncryptionConverter BlindIndex Mask MaskingSerializer LogMapperFactory \
          UserProfile RetentionPurger RetentionProperties RetentionJob ErasureStep OutboxErasureStep SubjectErasedEvent ErasureCoordinator \
          EncryptionConverterTest PropertiesFieldKeyProviderTest BlindIndexTest MaskingTest RetentionPurgerTest RetentionJobTest \
          ErasureCoordinatorTest OutboxErasureStepTest EncryptionWiringTest; do
-  put "$BUILD/data-privacy/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/data-privacy/$t.java.tmpl"
 done
 
 for t in CorsProperties CorsConfig SecurityHeadersConfig OutboundHostAllowList OutboundHttpConfig \
          OutboundHostAllowListTest CorsSecurityTest SecurityHeadersTest; do
-  put "$BUILD/security-hardening/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/security-hardening/$t.java.tmpl"
 done
 
 for t in RateLimiterPort RateLimitDecision RateLimitProperties Bucket4jRateLimiter ClientKeyResolver RateLimitFilter OutboundRateLimiter \
          RateLimitConfig Bucket4jRateLimiterTest ClientKeyResolverTest RateLimitFilterTest OutboundRateLimiterTest RateLimitComponentTest; do
-  put "$BUILD/rate-limiting/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/rate-limiting/$t.java.tmpl"
 done
 if [ $WITH_IT -eq 1 ]; then
   for t in RedisBucket4jRateLimiter RedisRateLimitConfig RedisBucket4jRateLimiterIT; do
-    put "$BUILD/rate-limiting/templates/$t.java.tmpl"
+    put "$DEVELOP/assets/rate-limiting/$t.java.tmpl"
   done
 fi
 
 for t in ReportsProperties ReportResponse ReportsClient ReportsRestClientConfig ReportsClientTest ReportsClientOAuth2IT; do
-  put "$BUILD/external-client/templates/$t.java.tmpl"
+  put "$DEVELOP/assets/external-client/$t.java.tmpl"
 done
-put "$BUILD/messaging/templates/OutboxBrokerOutageIT.java.tmpl"
+put "$DEVELOP/assets/messaging/OutboxBrokerOutageIT.java.tmpl"
 
 for t in MonitoringConstants MonitoringConfig MonitoringWebConfig ClientIdCaptureInterceptor MetricsFilter MetricsTagsHelper MetricsTimerHelper \
          MetricNameResolver RequestMethodParser ResponseStatusParser ClientIdParser ExportFormatParser MetricsRecorder MetricsRecorderRegistry \
          InvoiceMetricsRecorder ParsersTest MetricNameResolverTest MetricsFilterTest MetricsStackTest RequestMetricsComponentTest \
          RequestMetricsSecurityTest; do
-  put "$OPS/request-metrics/templates/$t.java.tmpl"
+  put "$OPERATE/assets/request-metrics/$t.java.tmpl"
 done
 
-put "$OPS/graceful-shutdown/templates/GracefulShutdownComponentTest.java.tmpl"
+put "$OPERATE/assets/graceful-shutdown/GracefulShutdownComponentTest.java.tmpl"
 
 MIGRATIONS="$TARGET/src/main/resources/db/migration"
 mkdir -p "$MIGRATIONS"
-render "$PLUGINS/$BUILD/messaging/templates/outbox-migration.sql.tmpl" > "$MIGRATIONS/V002__create_outbox.sql"
-render "$PLUGINS/$BUILD/messaging/templates/shedlock-migration.sql.tmpl" > "$MIGRATIONS/V003__create_shedlock.sql"
+render "$PLUGINS/$DEVELOP/assets/messaging/outbox-migration.sql.tmpl" > "$MIGRATIONS/V002__create_outbox.sql"
+render "$PLUGINS/$DEVELOP/assets/messaging/shedlock-migration.sql.tmpl" > "$MIGRATIONS/V003__create_shedlock.sql"
 mkdir -p "$TARGET/src/main/resources" "$TARGET/src/test/resources"
-render "$PLUGINS/$DESIGN/code-structure/templates/application.yaml.tmpl" > "$TARGET/src/main/resources/application.yaml"
+render "$PLUGINS/$DEVELOP/assets/code-structure/application.yaml.tmpl" > "$TARGET/src/main/resources/application.yaml"
 
 # ---------------------------------------------------------------- what the skills tell a developer to write
 SRC="$TARGET/src/main/java/$BASE_PATH"
@@ -1286,12 +1283,12 @@ fi
 grep -E "All coverage checks" "$LOG" | sed -e 's/^\[INFO\] /jacoco: /' || true
 grep -E "^>> (Generated [0-9]+ mutations|Line Coverage|Mutations with no coverage)" "$LOG" | sed -e 's/^>> /pit: /' | tail -3 || true
 python3 - "$ROOT" "$TARGET" "$WITH_IT" "$status" <<'PY'
-import collections, csv, os, pathlib, sys
+import collections, csv, json, os, pathlib, sys
 root, target, with_it, status = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3] == "1", sys.argv[4]
 manifest = {}
 for line in (target / ".templates-manifest").read_text().splitlines():
     template, path = line.split("|", 1)
-    manifest[path] = template.split("/")[2]
+    manifest[path] = template.split("/")[4]
 rendered_by_skill = collections.defaultdict(list)
 for path, skill in manifest.items():
     rendered_by_skill[skill].append(os.path.basename(path))
@@ -1314,8 +1311,9 @@ print(f"classes that come from the script's embedded sample domain (not shipped 
 print("skills whose shipped templates were rendered and gated (main classes counted above; their tests are templates too):")
 print("  " + ", ".join(sorted(rendered_by_skill)))
 skills_with_java, unrendered, prose_only = set(), collections.defaultdict(list), []
-for skill_dir in sorted(root.glob("plugins/ai-toolkit-java-*/skills/*")):
-    templates = sorted((skill_dir / "templates").glob("*.java.tmpl")) if (skill_dir / "templates").is_dir() else []
+catalogue = json.loads((root / "tools/catalogue.json").read_text())
+for skill_dir in sorted(root / "plugins/ai-toolkit-java/skills" / t["skill"] / "assets" / name for name, t in catalogue.items() if t["plugin"] == "ai-toolkit-java"):
+    templates = sorted(skill_dir.glob("*.java.tmpl")) if skill_dir.is_dir() else []
     if not templates:
         prose_only.append(skill_dir.name)
         continue

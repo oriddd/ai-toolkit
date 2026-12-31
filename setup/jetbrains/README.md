@@ -66,7 +66,7 @@ See [`cheatsheet.md`](./cheatsheet.md) for ready-to-paste chat patterns.
 Quick examples:
 
 ```
-#file ~/.ai-toolkit/plugins/ai-toolkit-java-build/skills/exception-handling/SKILL.md
+#file ~/.ai-toolkit/plugins/ai-toolkit-java/skills/java-develop/references/exception-handling.md
 Apply this skill to the code in the current file.
 ```
 

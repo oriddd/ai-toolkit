@@ -14,7 +14,7 @@ already prescribes.
 
 > **Paths:** the relative links and `tools/…` commands below work inside the toolkit repository only. Pasted
 > elsewhere, read the same documents from your toolkit checkout (e.g. `~/.ai-toolkit/docs/…`) and, in Claude Code,
-> load skills by their qualified name (`ai-toolkit-java-design:code-structure`) instead of opening files.
+> load skills by their qualified name (`ai-toolkit-java:java-develop` → `references/code-structure.md`) instead of opening files.
 ## 1. Read order (every task, every time)
 1. **[`BACKEND_GUILD.md`](../BACKEND_GUILD.md)** — adoption matrix,
    apply-order, recipes, **non-negotiables** (mandatory before any diff).

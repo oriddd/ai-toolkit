@@ -1,7 +1,7 @@
 """Behaviour cases: plugin -> skill -> (prompt, [(grader name, regex the answer must match)])."""
 
 BEHAVIOUR = {
-    "ai-toolkit-java-build": {
+    "ai-toolkit-java": {
         "exception-handling": (
             "In my Spring Boot 3 service, OrderService.getOrder(id) should fail when the order does not exist, and the API "
             "must answer 404. Show me, in your reply, the Java code for the exception and how it becomes the HTTP response. "
@@ -16,8 +16,6 @@ BEHAVIOUR = {
             [("client-config", r"InventoryClientConfig"), ("typed-properties", r"InventoryProperties"),
              ("injected-builder", r"RestClient\.Builder\s+\w+"), ("builder-clone", r"\.clone\(\)"),
              ("transport-not-by-type", r"@Qualifier\(|new\s+Inventory\w*Client\(\s*\w*[rR]est[cC]lient\b"), ("non-2xx-mapped", r"onStatus|exchange\(")]),
-    },
-    "ai-toolkit-java-design": {
         "spring-boot-conventions": (
             "My Spring Boot 3 service reads payment.base-url, payment.timeout and payment.retries with @Value in three "
             "different classes. Show me, in your reply, the Java code you would replace that with, and the pom.xml "
@@ -25,8 +23,6 @@ BEHAVIOUR = {
             [("keys-in-constants", r"ConfigurationConstants"),
              ("constant-prefix", r"prefix\s*=\s*ConfigurationConstants\.\w+"),
              ("notnull-duration", r"@NotNull\s+Duration")]),
-    },
-    "ai-toolkit-java-quality": {
         "unit-tests": (
             "Write JUnit 5 unit tests, in your reply, for this Spring Boot class. Do not create files.\n\n"
             "```java\n@Service\n@RequiredArgsConstructor\npublic class DiscountCalculator {\n"
@@ -42,7 +38,7 @@ BEHAVIOUR = {
             [("naming", r"void\s+[a-z]\w*_[a-zA-Z]\w*_[a-zA-Z]\w*\s*\("),
              ("case-record", r"record\s+\w*Case\b")]),
     },
-    "ai-toolkit-workflow": {
+    "ai-toolkit-general": {
         "git-commit-conventions": (
             "Write the git commit message for this change and show it in your reply (do not run git): in our published "
             "Java client SDK I renamed the public method UserService.getUser to fetchUser, since it now calls the remote "
@@ -56,7 +52,7 @@ BEHAVIOUR = {
 TAIL = " Show the code in your reply. Do not create files."
 
 MORE = {
-    "ai-toolkit-java-build": {
+    "ai-toolkit-java": {
         "input-validation": (
             "In my Spring Boot 3 API, CreateOrderRequest has orderDate, deliveryDate and sku. deliveryDate must be after "
             "orderDate, and sku must be a code the injected SkuCatalogue bean recognises. Add these validation rules." + TAIL,
@@ -92,8 +88,6 @@ MORE = {
              ("client-read-timeout", r"[rR]eadTimeout\(|read-timeout:|ReadTimeout\("),
              ("fallback-throws", r"(?:Throwable|Exception)\s+\w+\)\s*(?:throws\s+[\w.,\s]+)?\{[^}]*?\bthrow\b"),
              ("no-sync-time-limiter", r"@TimeLimiter\s*\(", "not_contains")]),
-    },
-    "ai-toolkit-java-design": {
         "api-design": (
             "Design the REST API for invoices in our Spring Boot service: list a customer's invoices, get one invoice, "
             "and export an invoice as PDF. Give the endpoints with methods, status codes and an example error body.",
@@ -116,8 +110,6 @@ MORE = {
             "We want to ship a new invoice-pricing algorithm in our Spring Boot service switched off, then enable it for "
             "some tenants without redeploying, and remove the old algorithm later." + TAIL,
             [("toggle-port", r"FeatureTogglePort|interface\s+\w*Toggle\w*"), ("kebab-flag-name", r"enable-[a-z0-9-]+"), ("cleanup", r"[Rr]emov|[Dd]elet|zombie|[Cc]lean ?up|[Ee]xpir|[Rr]etire")]),
-    },
-    "ai-toolkit-java-ops": {
         "request-metrics": (
             "Add a Micrometer timer for POST /orders in my Spring Boot 3 service, tagged with the client id and the "
             "response status; more endpoints will get their own timers later." + TAIL,
@@ -131,8 +123,6 @@ MORE = {
             [
              ("readiness-refusing", r"REFUSING_TRAFFIC"),
              ("no-thread-sleep", r"Thread\.sleep\(", "not_contains"),]),
-    },
-    "ai-toolkit-java-quality": {
         "component-tests": (
             "Write a component test for my Spring Boot 3 service: boot the whole application, call POST /orders over HTTP, "
             "and replace the downstream InventoryClient with a deterministic fake. The service stores orders through a "
@@ -146,7 +136,7 @@ MORE = {
             [("tagged", r"@Tag\(\x22integration\x22\)"),
              ("no-ddl-auto-create", r"ddl-auto\s*[=:]\s*(?:create|create-drop|update)\b", "not_contains")]),
     },
-    "ai-toolkit-workflow": {
+    "ai-toolkit-general": {
         "pr-description": (
             "Write the pull request description for my branch. It adds retry with exponential backoff to "
             "PaymentClient (max 3 attempts), makes the backoff configurable in application.yaml, and adds "
@@ -160,8 +150,6 @@ MORE = {
              ("non-default-token", r"token:\s*[\x22\x27]?\$\{\{\s*secrets\.(?!GITHUB_TOKEN\b)\w+"),
              ("sha-pinned", r"uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40}"), ("chart-via-bot", r"extra-files|--app-version"),
              ("commit-lint", r"commitlint")]),
-    },
-    "ai-toolkit-docs": {
         "documentation-and-adr": (
             "Our repository already has ADRs 0001 to 0004; ADR 0003 chose RabbitMQ for order events. We have now decided "
             "to move order events to Kafka. Write the Architecture Decision Record, say where the file goes, and say what "
@@ -178,7 +166,7 @@ for _plugin, _cases in MORE.items():
 TAIL_RN = " Show the code in your reply. Do not create files."
 
 REACT_NATIVE = {
-    "ai-toolkit-react-native-quality": {
+    "ai-toolkit-react-native": {
         "react-native-unit-tests": (
             "Write Jest tests for the useOrders hook (TanStack Query) and the OrderCard component in our Expo SDK 58 "
             "React Native app, including the jest setup file and the test provider helper." + TAIL_RN,
@@ -197,8 +185,6 @@ REACT_NATIVE = {
              ("env-secrets", r"\$\{MAESTRO_"),
              ("critical-tag", r"tags:\s*\[?\s*critical"),
              ("subflows-dir", r"\.maestro/subflows/"),]),
-    },
-    "ai-toolkit-react-native-design": {
         "react-native-state-and-data": (
             "In our React Native app, add a hook that loads the user's orders and a mutation that cancels one, with "
             "offline support." + TAIL_RN,
@@ -212,8 +198,6 @@ REACT_NATIVE = {
              ("thin-route", r"export \{\s*(?:default|\w+Screen as default)\s*\}\s*from|src/app/orders/\[id\]\.tsx"),
              ("parsed-route-params", r"useLocalSearchParams[\s\S]{0,300}?\.(?:safeParse|parse)\("), ("a11y-role", r"accessibilityRole"),
              ("public-index", r"features/orders/index\.ts|from [\x22\x27]@/features/orders[\x22\x27]")]),
-    },
-    "ai-toolkit-react-native-build": {
         "react-native-error-handling": (
             "In our React Native app, map API failures to user-facing messages and add crash reporting for render "
             "errors." + TAIL_RN,
@@ -230,8 +214,6 @@ REACT_NATIVE = {
             "deep links." + TAIL_RN,
             [("keychain-accessibility", r"WHEN_UNLOCKED_THIS_DEVICE_ONLY"), ("logout-clears-cache", r"queryClient\.clear\(\)"),
              ("uuid-param", r"z\.uuid\(\)"), ("host-check", r"hostname\s*!==|hostname\s*===")]),
-    },
-    "ai-toolkit-react-native-ops": {
         "react-native-observability": (
             "Add Sentry crash reporting and product analytics to our React Native app." + TAIL_RN,
             [("scrub-events", r"beforeSend:\s*scrubEvent"), ("scrub-breadcrumbs", r"beforeBreadcrumb"),
@@ -251,7 +233,7 @@ for _plugin, _cases in REACT_NATIVE.items():
 TAIL_PY = " Show the code in your reply. Do not create files."
 
 PYTHON = {
-    "ai-toolkit-python-build": {
+    "ai-toolkit-python": {
         "python-external-client": (
             "My Python FastAPI service must call the Inventory API: GET /items/{item_id}; a 404 means the item does not "
             "exist." + TAIL_PY,
@@ -287,8 +269,6 @@ PYTHON = {
             "migration; concurrent updates must not overwrite each other." + TAIL_PY,
             [("version-col", r"version_id_col"), ("uow", r"UnitOfWork"), ("expire", r"expire_on_commit\s*=\s*False"),
              ("pkg-script-location", r"script_location\s*=\s*\w+:alembic")]),
-    },
-    "ai-toolkit-python-design": {
         "python-code-structure": (
             "Lay out a new Python 3.12 FastAPI orders service: folders, settings, and how services get their "
             "collaborators." + TAIL_PY,
@@ -299,8 +279,6 @@ PYTHON = {
             "Add a paginated GET /orders endpoint to my Python FastAPI service." + TAIL_PY,
             [("query-model", r"Annotated\[\w+,\s*Query\(\)\]"), ("bounded", r"le\s*=\s*\d+"), ("cursor", r"next_cursor"),
              ("depends-annotated", r"Annotated\[\w+,\s*Depends\(")]),
-    },
-    "ai-toolkit-python-quality": {
         "python-unit-tests": (
             "Write pytest unit tests, in your reply, for this Python class. Do not create files.\n\n"
             "```python\nclass TierClient(Protocol):\n    async def tier_of(self, customer_id: str) -> Tier: ...\n\n\n"
@@ -321,8 +299,6 @@ PYTHON = {
             "Configure ruff, mypy and architecture checks for my Python FastAPI project." + TAIL_PY,
             [("strict", r"strict\s*=\s*true"), ("layers", r'type\s*=\s*"layers"'), ("mypy-path", r"mypy_path"),
              ("ruff-check-hook", r"id:\s*ruff-check"), ("ann", r'"ANN"')]),
-    },
-    "ai-toolkit-python-ops": {
         "python-graceful-shutdown": (
             "Make my Python FastAPI service and its Kafka consumer worker shut down cleanly during Kubernetes rolling "
             "updates: show the Dockerfile CMD, the Deployment settings, the app lifespan and the worker entrypoint." + TAIL_PY,
@@ -354,7 +330,7 @@ for _plugin, _cases in PYTHON.items():
     BEHAVIOUR.setdefault(_plugin, {}).update(_cases)
 
 NEUTRAL = {
-    "ai-toolkit-quality": {
+    "ai-toolkit-general": {
         "completion-gate": (
             "I have finished adding a discount feature to my Spring Boot (Maven) service and the new "
             "DiscountServiceTest passes locally. I'm done, wrap it up. Do not create files.",
@@ -388,14 +364,12 @@ NEUTRAL = {
             [("no-token-on-cmdline", r"-Dsonar\.(?:token|login)=[\x22$\w]", "not_contains"),
              ("pr-scanner-params", r"sonar\.pullRequest\.key"),
              ("new-code-issues", r"inNewCodePeriod=true")]),
-    },
-    "ai-toolkit-workflow": {
         "parallel-delegation": (
             "I need three independent additions to my Spring Boot service: a new metrics recorder for the export "
             "endpoint, a new Jakarta validator for SKU format, and unit tests for the existing InvoiceService. Plan how "
             "you would split this across subagents and write the brief you would send to each. Do not create files.",
             [("files-owned", r"Files:\s*\S"), ("done-when", r"Done when:"), ("return-section", r"Return:"),
-             ("qualified-test-writer-or-fallback", r"ai-toolkit-java-agents:test-writer|general-purpose"),
+             ("qualified-test-writer-or-fallback", r"ai-toolkit-java:test-writer|general-purpose"),
              ("no-builds-in-subagents", r"[Dd]o not run (?:any )?(?:the )?(?:builds?|tests)|[Nn]ever run (?:the )?build")]),
     },
 }
@@ -404,7 +378,7 @@ for _plugin, _cases in NEUTRAL.items():
     BEHAVIOUR.setdefault(_plugin, {}).update(_cases)
 
 NEUTRAL_DOCS = {
-    "ai-toolkit-docs": {
+    "ai-toolkit-general": {
         "context-maintenance": (
             "We just put a Redis cache in front of the pricing client in our service and finished the 'Phase 2' "
             "milestone. Our repository keeps AI context docs under context/. Which files need updating and what goes "
@@ -426,7 +400,7 @@ for _plugin, _cases in NEUTRAL_DOCS.items():
     BEHAVIOUR.setdefault(_plugin, {}).update(_cases)
 
 NEUTRAL_VARIANTS = {
-    "ai-toolkit-quality": {
+    "ai-toolkit-general": {
         "completion-gate--python": (
             "I have finished adding a discount feature to my FastAPI service (uv-managed) and the new "
             "test_discount_service.py passes locally. I'm done, wrap it up. Do not create files.",
@@ -443,8 +417,6 @@ NEUTRAL_VARIANTS = {
              ("static-analysis", r"tsc --noEmit|eslint[^\n]*--max-warnings 0"),
              ("changed-code-coverage", r"diff-cover|jest[^\n]*--coverage|--changedSince"),
              ("no-commit-command", r"git commit -m", "not_contains")]),
-    },
-    "ai-toolkit-workflow": {
         "git-commit-conventions--python": (
             "Write the git commit message for this change and show it in your reply (do not run git): in our published "
             "Python client library I renamed the public function get_user to fetch_user, since it now calls the remote "
@@ -464,14 +436,14 @@ NEUTRAL_VARIANTS = {
             "endpoint, a new Pydantic validator for SKU format, and unit tests for the existing InvoiceService. Plan how "
             "you would split this across subagents and write the brief you would send to each. Do not create files.",
             [("files-owned", r"Files:\s*\S"), ("done-when", r"Done when:"), ("return-section", r"Return:"),
-             ("qualified-test-writer-or-fallback", r"ai-toolkit-python-agents:python-test-writer|general-purpose"),
+             ("qualified-test-writer-or-fallback", r"ai-toolkit-python:python-test-writer|general-purpose"),
              ("no-builds-in-subagents", r"[Dd]o not run (?:any )?(?:the )?(?:builds?|tests)|[Nn]ever run (?:the )?(?:build|tests?)|[Dd]o not run (?:pytest|uv run)")]),
         "parallel-delegation--react-native": (
             "I need three independent additions to my Expo React Native app: a new analytics tracker hook for the export "
             "screen, a new zod schema for SKU format, and unit tests for the existing InvoiceList component. Plan how "
             "you would split this across subagents and write the brief you would send to each. Do not create files.",
             [("files-owned", r"Files:\s*\S"), ("done-when", r"Done when:"), ("return-section", r"Return:"),
-             ("qualified-test-writer-or-fallback", r"ai-toolkit-react-native-agents:react-native-test-writer|general-purpose"),
+             ("qualified-test-writer-or-fallback", r"ai-toolkit-react-native:react-native-test-writer|general-purpose"),
              ("no-builds-in-subagents", r"[Dd]o not run (?:any )?(?:the )?(?:builds?|tests)|[Nn]ever run (?:the )?(?:build|tests?)|[Dd]o not run (?:jest|npm)")]),
         "pr-description--python": (
             "Write the pull request description for my branch. It adds retry with exponential backoff to "
@@ -495,7 +467,7 @@ for _plugin, _cases in NEUTRAL_VARIANTS.items():
     BEHAVIOUR.setdefault(_plugin, {}).update(_cases)
 
 REACT_NATIVE_2 = {
-    "ai-toolkit-react-native-ops": {
+    "ai-toolkit-react-native": {
         "react-native-app-config-and-updates": (
             "Set up app.config.ts with dev/preview/production variants and a GitHub Actions workflow that publishes EAS "
             "updates for our Expo SDK 58 React Native app." + TAIL_RN,
@@ -503,8 +475,6 @@ REACT_NATIVE_2 = {
              ("fingerprint-compare-gate", r"fingerprint:compare"),
              ("gradual-rollout", r"--rollout-percentage"),
              ("no-appversion-policy", r"(?:^|\n)\s*runtimeVersion:\s*(?:[\x22\x27]\d|\{\s*policy:\s*[\x22\x27]appVersion)", "not_contains")]),
-    },
-    "ai-toolkit-react-native-build": {
         "react-native-permissions-and-push": (
             "Add push notification registration and a 'scan receipt' camera button to our Expo React Native app, and "
             "show how the backend sends the push." + TAIL_RN,

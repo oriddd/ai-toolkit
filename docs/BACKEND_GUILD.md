@@ -29,41 +29,41 @@ task-driven recipes.
 <!-- BEGIN AUTO:matrix -->
 ### MUST — Java baseline (alternatives and conditional skills are noted under the table) (33)
 
-| Skill | One-line summary |
+| Topic | One-line summary |
 | --- | --- |
-| [`context-maintenance`](../plugins/ai-toolkit-docs/skills/context-maintenance/SKILL.md) | Maintain project context documentation including architecture, standards, build plans, and progress tracking. |
-| [`documentation-and-adr`](../plugins/ai-toolkit-docs/skills/documentation-and-adr/SKILL.md) | Docs as code for any language — README, CONTRIBUTING, ARCHITECTURE with C4 diagrams (hand-written Mermaid by default, PlantUML/Structurizr optional), ADRs … |
-| [`data-privacy`](../plugins/ai-toolkit-java-build/skills/data-privacy/SKILL.md) | Handle PII (Personally Identifiable Information) and GDPR requirements in a Java microservice — field-level encryption, masking in logs, data retention/TTL … |
-| [`exception-handling`](../plugins/ai-toolkit-java-build/skills/exception-handling/SKILL.md) | Java / Spring Boot error contract — typed domain exception hierarchy, static ExceptionMessages catalogue, @RestControllerAdvice mapping each exception to an … |
-| [`external-client`](../plugins/ai-toolkit-java-build/skills/external-client/SKILL.md) | Java / Spring Boot: SDK-style package for a downstream HTTP service — Service facade, CoreService, thin RestClient Client, request builders, response … |
-| [`input-validation`](../plugins/ai-toolkit-java-build/skills/input-validation/SKILL.md) | Java / Spring Boot input validation — Jakarta ConstraintValidator for field/parameter rules, Spring Validator for cross-field rules, custom annotations … |
-| [`permissions`](../plugins/ai-toolkit-java-build/skills/permissions/SKILL.md) | Java / Spring Boot authorization via Strategy + Handler — PermissionsHandler dispatches by caller context (user, service account, external system) to … |
-| [`resilience-patterns`](../plugins/ai-toolkit-java-build/skills/resilience-patterns/SKILL.md) | Java / Spring Boot stability with Resilience4j — timeouts, bulkheads, circuit breakers, fallbacks, fail-fast. |
-| [`security-hardening`](../plugins/ai-toolkit-java-build/skills/security-hardening/SKILL.md) | Java / Spring Boot security beyond authn/authz — OWASP Top 10 checklist, CORS, security headers, secret management, dependency scanning, image signing. |
-| [`api-design`](../plugins/ai-toolkit-java-design/skills/api-design/SKILL.md) | Java / Spring Boot REST API design — resources and URLs, HTTP verbs, status codes, versioning, pagination/filtering/sorting, deprecation headers, RFC 9457 … |
-| [`code-structure`](../plugins/ai-toolkit-java-design/skills/code-structure/SKILL.md) | Java / Spring Boot package hierarchy and layering — controller/operation/service, filter + recorder; every class a small, testable LEGO brick. |
-| [`pattern-selection`](../plugins/ai-toolkit-java-design/skills/pattern-selection/SKILL.md) | Java / Spring Boot: choose the smallest pattern that fits the actual scale — decision tables for clients, operations and layers, over-engineering red flags. |
-| [`pluggable-architecture`](../plugins/ai-toolkit-java-design/skills/pluggable-architecture/SKILL.md) | Java / Spring Boot ports and adapters — every external technology (cache, DB, broker, metrics, object store, secrets, identity) behind a port, with adapters … |
-| [`spring-boot-conventions`](../plugins/ai-toolkit-java-design/skills/spring-boot-conventions/SKILL.md) | Java / Spring Boot 3 idioms — @ConfigurationProperties over @Value, profiles, conditional beans, @Async with named executors, caching, pagination, idempotency … |
-| [`testable-code-principles`](../plugins/ai-toolkit-java-design/skills/testable-code-principles/SKILL.md) | Java / Spring Boot testability principles — small LEGO-brick classes, names over comments, SOLID mapped to testing, no static methods, global state or hidden … |
-| [`cd`](../plugins/ai-toolkit-java-ops/skills/cd/SKILL.md) | Java / Spring Boot Helm chart for Kubernetes — hardened security context, Actuator liveness/readiness probes, HPA, Prometheus ServiceMonitor, credentials … |
-| [`ci`](../plugins/ai-toolkit-java-ops/skills/ci/SKILL.md) | Java 21 / Spring Boot CI with Jenkins — declarative Jenkinsfile, multi-stage Dockerfile, Maven build. |
-| [`github-actions-ci`](../plugins/ai-toolkit-java-ops/skills/github-actions-ci/SKILL.md) | Java / Spring Boot CI on GitHub Actions — build, test, image, release, commit-lint and dependency-scan workflows on GitHub-hosted runners. |
-| [`graceful-shutdown`](../plugins/ai-toolkit-java-ops/skills/graceful-shutdown/SKILL.md) | Java / Spring Boot graceful shutdown — drain in-flight requests, async work, consumers and clients on Kubernetes pod termination. |
-| [`local-dev-experience`](../plugins/ai-toolkit-java-ops/skills/local-dev-experience/SKILL.md) | Java / Spring Boot inner loop in under 5 minutes — docker-compose for dependencies, Makefile/Justfile, .devcontainer, .editorconfig, pre-commit hooks (format … |
-| [`observability`](../plugins/ai-toolkit-java-ops/skills/observability/SKILL.md) | Java / Spring Boot observability — Micrometer + Prometheus metrics, JSON logs with MDC correlation IDs, OpenTelemetry traces, SLI/SLO conventions. |
-| [`request-metrics`](../plugins/ai-toolkit-java-ops/skills/request-metrics/SKILL.md) | Java / Spring Boot per-endpoint Micrometer timers via Filter + Recorder + Parser — one OncePerRequestFilter, one MetricsRecorder per use case, pluggable tag … |
-| [`component-tests`](../plugins/ai-toolkit-java-quality/skills/component-tests/SKILL.md) | Java / Spring Boot component tests — boot the full context with a test profile, replace external collaborators with deterministic doubles, exercise the HTTP … |
-| [`golden-path`](../plugins/ai-toolkit-java-quality/skills/golden-path/SKILL.md) | The Java / Spring Boot golden path — the apply-order of the skills and the 24 non-negotiables every diff must satisfy. |
-| [`quality-review`](../plugins/ai-toolkit-java-quality/skills/quality-review/SKILL.md) | Java / Spring Boot code review of a class, package or PR — SOLID, clean code, LEGO-brick packaging, testability anti-patterns, exception/logging/concurrency … |
-| [`static-analysis`](../plugins/ai-toolkit-java-quality/skills/static-analysis/SKILL.md) | Java / Spring Boot static analysis wired into Maven so violations break the build — Spotless, SpotBugs, Error-Prone, NullAway, Checkstyle, Sonar profile. |
-| [`unit-tests`](../plugins/ai-toolkit-java-quality/skills/unit-tests/SKILL.md) | Java / Spring Boot JUnit 5 + Mockito unit tests — positive, negative and edge cases, every error branch, methodName_condition_expectedResult naming, Jacoco and … |
-| [`create-repo`](../plugins/ai-toolkit-java-scaffold/skills/create-repo/SKILL.md) | Java / Spring Boot repository scaffolder — asks for project metadata, then applies ci, cd and code-structure to produce Jenkinsfile, Dockerfile, pom.xml, Helm … |
-| [`project-types`](../plugins/ai-toolkit-java-scaffold/skills/project-types/SKILL.md) | Java / Spring Boot meta-skill — picks the skill set for the kind of service: synchronous REST, event-driven, scheduler/batch, library/SDK, or monolith with … |
-| [`code-hygiene`](../plugins/ai-toolkit-quality/skills/code-hygiene/SKILL.md) | Keep a diff minimal and self-explanatory — no comments restating code, no dead code, no speculative abstraction, no unrelated churn, no redundant tests. |
-| [`completion-gate`](../plugins/ai-toolkit-quality/skills/completion-gate/SKILL.md) | Definition of done — never commit until asked; before saying done, prove build, full tests, static analysis, language standards, meaningful coverage, hygiene … |
-| [`git-commit-conventions`](../plugins/ai-toolkit-workflow/skills/git-commit-conventions/SKILL.md) | Git commits that stay reviewable and bisectable — Conventional Commit prefixes, small single-purpose commits that each build, subject/body format, commit-msg … |
-| [`release-versioning`](../plugins/ai-toolkit-workflow/skills/release-versioning/SKILL.md) | Release lifecycle — Conventional Commits, Semantic Versioning, automated CHANGELOG (release-please or semantic-release), git tag = artifact version … |
+| [`context-maintenance`](../plugins/ai-toolkit-general/skills/project-docs/references/context-maintenance.md) | Maintain project context documentation including architecture, standards, build plans, and progress tracking. |
+| [`documentation-and-adr`](../plugins/ai-toolkit-general/skills/project-docs/references/documentation-and-adr.md) | Docs as code for any language — README, CONTRIBUTING, ARCHITECTURE with C4 diagrams (hand-written Mermaid by default, PlantUML/Structurizr optional), ADRs … |
+| [`data-privacy`](../plugins/ai-toolkit-java/skills/java-develop/references/data-privacy.md) | Handle PII (Personally Identifiable Information) and GDPR requirements in a Java microservice — field-level encryption, masking in logs, data retention/TTL … |
+| [`exception-handling`](../plugins/ai-toolkit-java/skills/java-develop/references/exception-handling.md) | Java / Spring Boot error contract — typed domain exception hierarchy, static ExceptionMessages catalogue, @RestControllerAdvice mapping each exception to an … |
+| [`external-client`](../plugins/ai-toolkit-java/skills/java-develop/references/external-client.md) | Java / Spring Boot: SDK-style package for a downstream HTTP service — Service facade, CoreService, thin RestClient Client, request builders, response … |
+| [`input-validation`](../plugins/ai-toolkit-java/skills/java-develop/references/input-validation.md) | Java / Spring Boot input validation — Jakarta ConstraintValidator for field/parameter rules, Spring Validator for cross-field rules, custom annotations … |
+| [`permissions`](../plugins/ai-toolkit-java/skills/java-develop/references/permissions.md) | Java / Spring Boot authorization via Strategy + Handler — PermissionsHandler dispatches by caller context (user, service account, external system) to … |
+| [`resilience-patterns`](../plugins/ai-toolkit-java/skills/java-develop/references/resilience-patterns.md) | Java / Spring Boot stability with Resilience4j — timeouts, bulkheads, circuit breakers, fallbacks, fail-fast. |
+| [`security-hardening`](../plugins/ai-toolkit-java/skills/java-develop/references/security-hardening.md) | Java / Spring Boot security beyond authn/authz — OWASP Top 10 checklist, CORS, security headers, secret management, dependency scanning, image signing. |
+| [`api-design`](../plugins/ai-toolkit-java/skills/java-develop/references/api-design.md) | Java / Spring Boot REST API design — resources and URLs, HTTP verbs, status codes, versioning, pagination/filtering/sorting, deprecation headers, RFC 9457 … |
+| [`code-structure`](../plugins/ai-toolkit-java/skills/java-develop/references/code-structure.md) | Java / Spring Boot package hierarchy and layering — controller/operation/service, filter + recorder; every class a small, testable LEGO brick. |
+| [`pattern-selection`](../plugins/ai-toolkit-java/skills/java-develop/references/pattern-selection.md) | Java / Spring Boot: choose the smallest pattern that fits the actual scale — decision tables for clients, operations and layers, over-engineering red flags. |
+| [`pluggable-architecture`](../plugins/ai-toolkit-java/skills/java-develop/references/pluggable-architecture.md) | Java / Spring Boot ports and adapters — every external technology (cache, DB, broker, metrics, object store, secrets, identity) behind a port, with adapters … |
+| [`spring-boot-conventions`](../plugins/ai-toolkit-java/skills/java-develop/references/spring-boot-conventions.md) | Java / Spring Boot 3 idioms — @ConfigurationProperties over @Value, profiles, conditional beans, @Async with named executors, caching, pagination, idempotency … |
+| [`testable-code-principles`](../plugins/ai-toolkit-java/skills/java-develop/references/testable-code-principles.md) | Java / Spring Boot testability principles — small LEGO-brick classes, names over comments, SOLID mapped to testing, no static methods, global state or hidden … |
+| [`cd`](../plugins/ai-toolkit-java/skills/java-operate/references/cd.md) | Java / Spring Boot Helm chart for Kubernetes — hardened security context, Actuator liveness/readiness probes, HPA, Prometheus ServiceMonitor, credentials … |
+| [`ci`](../plugins/ai-toolkit-java/skills/java-operate/references/ci.md) | Java 21 / Spring Boot CI with Jenkins — declarative Jenkinsfile, multi-stage Dockerfile, Maven build. |
+| [`github-actions-ci`](../plugins/ai-toolkit-java/skills/java-operate/references/github-actions-ci.md) | Java / Spring Boot CI on GitHub Actions — build, test, image, release, commit-lint and dependency-scan workflows on GitHub-hosted runners. |
+| [`graceful-shutdown`](../plugins/ai-toolkit-java/skills/java-operate/references/graceful-shutdown.md) | Java / Spring Boot graceful shutdown — drain in-flight requests, async work, consumers and clients on Kubernetes pod termination. |
+| [`local-dev-experience`](../plugins/ai-toolkit-java/skills/java-operate/references/local-dev-experience.md) | Java / Spring Boot inner loop in under 5 minutes — docker-compose for dependencies, Makefile/Justfile, .devcontainer, .editorconfig, pre-commit hooks (format … |
+| [`observability`](../plugins/ai-toolkit-java/skills/java-operate/references/observability.md) | Java / Spring Boot observability — Micrometer + Prometheus metrics, JSON logs with MDC correlation IDs, OpenTelemetry traces, SLI/SLO conventions. |
+| [`request-metrics`](../plugins/ai-toolkit-java/skills/java-operate/references/request-metrics.md) | Java / Spring Boot per-endpoint Micrometer timers via Filter + Recorder + Parser — one OncePerRequestFilter, one MetricsRecorder per use case, pluggable tag … |
+| [`component-tests`](../plugins/ai-toolkit-java/skills/java-develop/references/component-tests.md) | Java / Spring Boot component tests — boot the full context with a test profile, replace external collaborators with deterministic doubles, exercise the HTTP … |
+| [`golden-path`](../plugins/ai-toolkit-java/skills/java-review/references/golden-path.md) | The Java / Spring Boot golden path — the apply-order of the skills and the 24 non-negotiables every diff must satisfy. |
+| [`quality-review`](../plugins/ai-toolkit-java/skills/java-review/SKILL.md) | Java / Spring Boot code review of a class, package or PR — SOLID, clean code, LEGO-brick packaging, testability anti-patterns, exception/logging/concurrency … |
+| [`static-analysis`](../plugins/ai-toolkit-java/skills/java-develop/references/static-analysis.md) | Java / Spring Boot static analysis wired into Maven so violations break the build — Spotless, SpotBugs, Error-Prone, NullAway, Checkstyle, Sonar profile. |
+| [`unit-tests`](../plugins/ai-toolkit-java/skills/java-develop/references/unit-tests.md) | Java / Spring Boot JUnit 5 + Mockito unit tests — positive, negative and edge cases, every error branch, methodName_condition_expectedResult naming, Jacoco and … |
+| [`create-repo`](../plugins/ai-toolkit-java/skills/java-operate/references/create-repo.md) | Java / Spring Boot repository scaffolder — asks for project metadata, then applies ci, cd and code-structure to produce Jenkinsfile, Dockerfile, pom.xml, Helm … |
+| [`project-types`](../plugins/ai-toolkit-java/skills/java-operate/references/project-types.md) | Java / Spring Boot meta-skill — picks the skill set for the kind of service: synchronous REST, event-driven, scheduler/batch, library/SDK, or monolith with … |
+| [`code-hygiene`](../plugins/ai-toolkit-general/skills/completion-gate/references/code-hygiene.md) | Keep a diff minimal and self-explanatory — no comments restating code, no dead code, no speculative abstraction, no unrelated churn, no redundant tests. |
+| [`completion-gate`](../plugins/ai-toolkit-general/skills/completion-gate/SKILL.md) | Definition of done — never commit until asked; before saying done, prove build, full tests, static analysis, language standards, meaningful coverage, hygiene … |
+| [`git-commit-conventions`](../plugins/ai-toolkit-general/skills/delivery-workflow/references/git-commit-conventions.md) | Git commits that stay reviewable and bisectable — Conventional Commit prefixes, small single-purpose commits that each build, subject/body format, commit-msg … |
+| [`release-versioning`](../plugins/ai-toolkit-general/skills/delivery-workflow/references/release-versioning.md) | Release lifecycle — Conventional Commits, Semantic Versioning, automated CHANGELOG (release-please or semantic-release), git tag = artifact version … |
 
 > **Alternatives:** `ci` (Jenkins) and `github-actions-ci` — pick one per repo.
 >
@@ -75,38 +75,38 @@ task-driven recipes.
 
 ### SHOULD — when the service has the feature (17)
 
-| Skill | One-line summary |
+| Topic | One-line summary |
 | --- | --- |
-| [`uml-diagram`](../plugins/ai-toolkit-docs/skills/uml-diagram/SKILL.md) | Create and maintain UML diagrams using Mermaid to visualize system architecture, component relationships, and interaction flows. |
-| [`messaging`](../plugins/ai-toolkit-java-build/skills/messaging/SKILL.md) | Java / Spring Boot Kafka or RabbitMQ — idempotent consumer, transactional outbox, dead-letter topic and redelivery, schema management … |
-| [`persistence`](../plugins/ai-toolkit-java-build/skills/persistence/SKILL.md) | Java / Spring Boot persistence — Spring Data JPA repositories and entities, Flyway migrations, transaction boundaries, optimistic locking, auditing, soft … |
-| [`rate-limiting`](../plugins/ai-toolkit-java-build/skills/rate-limiting/SKILL.md) | Java / Spring Boot: Protect the service from abuse and ensure fair usage using rate-limiting strategies. |
-| [`sdk-publishing`](../plugins/ai-toolkit-java-build/skills/sdk-publishing/SKILL.md) | Java / Spring Boot library or starter — auto-configuration with @ConditionalOnMissingBean defaults, configuration metadata, minimal API surface, semantic … |
-| [`async-api-patterns`](../plugins/ai-toolkit-java-design/skills/async-api-patterns/SKILL.md) | Java / Spring Boot long-running operations — submit-poll-result jobs, webhooks, SSE, job state, cleanup of abandoned jobs, idempotent submits. |
-| [`domain-modeling`](../plugins/ai-toolkit-java-design/skills/domain-modeling/SKILL.md) | Java / Spring Boot tactical DDD — bounded context, aggregate root, entity, value object, domain event, domain service, repository, anti-corruption layer … |
-| [`feature-flags`](../plugins/ai-toolkit-java-design/skills/feature-flags/SKILL.md) | Java / Spring Boot feature toggles — local config toggles, remote providers (Unleash, LaunchDarkly), toggle-at-the-edge vs toggle-in-logic, flag lifecycle and … |
-| [`openapi-first-codegen`](../plugins/ai-toolkit-java-design/skills/openapi-first-codegen/SKILL.md) | Java / Spring Boot OpenAPI-first — generate controllers and DTOs from api.yaml with openapi-generator-maven-plugin, exclude generated code from coverage and … |
-| [`response-layout`](../plugins/ai-toolkit-java-design/skills/response-layout/SKILL.md) | Java / Spring Boot ?layout= parameter (summary/detailed/full) via Strategy + Handler + Registry — one LayoutStrategy per field set. |
-| [`response-mapper`](../plugins/ai-toolkit-java-design/skills/response-mapper/SKILL.md) | Java / Spring Boot API versioning and response projections via Strategy + Handler + Registry — version resolved from the URI or the Accept header; one … |
-| [`health-indicator`](../plugins/ai-toolkit-java-ops/skills/health-indicator/SKILL.md) | Java / Spring Boot Actuator readiness HealthIndicator for a downstream dependency, wired into the readiness group and Helm chart; asks for name, URL, endpoint … |
-| [`adapter-contract-tests`](../plugins/ai-toolkit-java-quality/skills/adapter-contract-tests/SKILL.md) | Java / Spring Boot adapter contract tests — one abstract, vendor-neutral suite (TCK) per port, subclassed by every adapter (often with Testcontainers) so … |
-| [`integration-tests`](../plugins/ai-toolkit-java-quality/skills/integration-tests/SKILL.md) | Java / Spring Boot integration tests against real dependencies (DB, broker, object store, mocked HTTP) with Testcontainers, Surefire/Failsafe split, optional … |
-| [`sonar-quality-gate`](../plugins/ai-toolkit-quality/skills/sonar-quality-gate/SKILL.md) | Drive the SonarQube/SonarCloud new-code quality gate to green — bugs, vulnerabilities, smells, hotspots, duplication, coverage — without suppressing findings … |
-| [`parallel-delegation`](../plugins/ai-toolkit-workflow/skills/parallel-delegation/SKILL.md) | When and how to hand work to subagents in parallel without conflicts — what is safe to delegate, how to brief a subagent, file ownership, verifying results. |
-| [`pr-description`](../plugins/ai-toolkit-workflow/skills/pr-description/SKILL.md) | Pull request descriptions — problem, solution, key changes, testing, notes; update the PR on any git host (GitHub, GitLab, Azure DevOps, Bitbucket) without … |
+| [`uml-diagram`](../plugins/ai-toolkit-general/skills/project-docs/references/uml-diagram.md) | Create and maintain UML diagrams using Mermaid to visualize system architecture, component relationships, and interaction flows. |
+| [`messaging`](../plugins/ai-toolkit-java/skills/java-develop/references/messaging.md) | Java / Spring Boot Kafka or RabbitMQ — idempotent consumer, transactional outbox, dead-letter topic and redelivery, schema management … |
+| [`persistence`](../plugins/ai-toolkit-java/skills/java-develop/references/persistence.md) | Java / Spring Boot persistence — Spring Data JPA repositories and entities, Flyway migrations, transaction boundaries, optimistic locking, auditing, soft … |
+| [`rate-limiting`](../plugins/ai-toolkit-java/skills/java-develop/references/rate-limiting.md) | Java / Spring Boot: Protect the service from abuse and ensure fair usage using rate-limiting strategies. |
+| [`sdk-publishing`](../plugins/ai-toolkit-java/skills/java-develop/references/sdk-publishing.md) | Java / Spring Boot library or starter — auto-configuration with @ConditionalOnMissingBean defaults, configuration metadata, minimal API surface, semantic … |
+| [`async-api-patterns`](../plugins/ai-toolkit-java/skills/java-develop/references/async-api-patterns.md) | Java / Spring Boot long-running operations — submit-poll-result jobs, webhooks, SSE, job state, cleanup of abandoned jobs, idempotent submits. |
+| [`domain-modeling`](../plugins/ai-toolkit-java/skills/java-develop/references/domain-modeling.md) | Java / Spring Boot tactical DDD — bounded context, aggregate root, entity, value object, domain event, domain service, repository, anti-corruption layer … |
+| [`feature-flags`](../plugins/ai-toolkit-java/skills/java-develop/references/feature-flags.md) | Java / Spring Boot feature toggles — local config toggles, remote providers (Unleash, LaunchDarkly), toggle-at-the-edge vs toggle-in-logic, flag lifecycle and … |
+| [`openapi-first-codegen`](../plugins/ai-toolkit-java/skills/java-develop/references/openapi-first-codegen.md) | Java / Spring Boot OpenAPI-first — generate controllers and DTOs from api.yaml with openapi-generator-maven-plugin, exclude generated code from coverage and … |
+| [`response-layout`](../plugins/ai-toolkit-java/skills/java-develop/references/response-layout.md) | Java / Spring Boot ?layout= parameter (summary/detailed/full) via Strategy + Handler + Registry — one LayoutStrategy per field set. |
+| [`response-mapper`](../plugins/ai-toolkit-java/skills/java-develop/references/response-mapper.md) | Java / Spring Boot API versioning and response projections via Strategy + Handler + Registry — version resolved from the URI or the Accept header; one … |
+| [`health-indicator`](../plugins/ai-toolkit-java/skills/java-operate/references/health-indicator.md) | Java / Spring Boot Actuator readiness HealthIndicator for a downstream dependency, wired into the readiness group and Helm chart; asks for name, URL, endpoint … |
+| [`adapter-contract-tests`](../plugins/ai-toolkit-java/skills/java-develop/references/adapter-contract-tests.md) | Java / Spring Boot adapter contract tests — one abstract, vendor-neutral suite (TCK) per port, subclassed by every adapter (often with Testcontainers) so … |
+| [`integration-tests`](../plugins/ai-toolkit-java/skills/java-develop/references/integration-tests.md) | Java / Spring Boot integration tests against real dependencies (DB, broker, object store, mocked HTTP) with Testcontainers, Surefire/Failsafe split, optional … |
+| [`sonar-quality-gate`](../plugins/ai-toolkit-general/skills/completion-gate/references/sonar-quality-gate.md) | Drive the SonarQube/SonarCloud new-code quality gate to green — bugs, vulnerabilities, smells, hotspots, duplication, coverage — without suppressing findings … |
+| [`parallel-delegation`](../plugins/ai-toolkit-general/skills/delivery-workflow/references/parallel-delegation.md) | When and how to hand work to subagents in parallel without conflicts — what is safe to delegate, how to brief a subagent, file ownership, verifying results. |
+| [`pr-description`](../plugins/ai-toolkit-general/skills/delivery-workflow/references/pr-description.md) | Pull request descriptions — problem, solution, key changes, testing, notes; update the PR on any git host (GitHub, GitLab, Azure DevOps, Bitbucket) without … |
 
 ### FOUNDATIONAL — patterns other skills build on (2)
 
-| Skill | One-line summary |
+| Topic | One-line summary |
 | --- | --- |
-| [`validation-pattern`](../plugins/ai-toolkit-java-build/skills/validation-pattern/SKILL.md) | Java / Spring Boot: background and rationale for input validation — why rules live in annotations, validators and rule beans, message design and testing … |
-| [`strategy-registry-pattern`](../plugins/ai-toolkit-java-design/skills/strategy-registry-pattern/SKILL.md) | Java / Spring Boot Strategy + Registry + Handler for runtime-selected behaviour — add a strategy class, never edit the dispatcher (Open/Closed). |
+| [`validation-pattern`](../plugins/ai-toolkit-java/skills/java-develop/references/validation-pattern.md) | Java / Spring Boot: background and rationale for input validation — why rules live in annotations, validators and rule beans, message design and testing … |
+| [`strategy-registry-pattern`](../plugins/ai-toolkit-java/skills/java-develop/references/strategy-registry-pattern.md) | Java / Spring Boot Strategy + Registry + Handler for runtime-selected behaviour — add a strategy class, never edit the dispatcher (Open/Closed). |
 
 ### MAY — useful but optional (1)
 
-| Skill | One-line summary |
+| Topic | One-line summary |
 | --- | --- |
-| [`refactoring-playbook`](../plugins/ai-toolkit-java-quality/skills/refactoring-playbook/SKILL.md) | Java / Spring Boot step-by-step migrations — @Value to @ConfigurationProperties, type switches to Strategy + Handler, RestTemplate to RestClient/WebClient … |
+| [`refactoring-playbook`](../plugins/ai-toolkit-java/skills/java-review/references/refactoring-playbook.md) | Java / Spring Boot step-by-step migrations — @Value to @ConfigurationProperties, type switches to Strategy + Handler, RestTemplate to RestClient/WebClient … |
 
 <!-- END AUTO:matrix -->
 
@@ -269,7 +269,7 @@ create-repo (HITL, main session)         ← generates skeleton, asks its Phase 
         │
         ├─► unit-tests + component-tests + integration-tests
         ├─► static-analysis              ← build-gated
-        ├─► quality-review               ← pre-PR
+        ├─► java-review                  ← pre-PR
         │
         ├─► ci  OR  github-actions-ci    ← pick one
         ├─► cd                           ← Helm chart
@@ -325,12 +325,12 @@ aware sleep).
 
 ### 3.7 Refactor / pay down debt
 
-`refactoring-playbook` → `quality-review` → re-run `unit-tests` +
+`refactoring-playbook` → `java-review` → re-run `unit-tests` +
 `static-analysis` and verify mutation score did not regress.
 
 ### 3.8 Pre-PR check (every change)
 
-`quality-review` checklist + `bash tools/validate-skills.sh` if
+`java-review` checklist + `bash tools/validate-skills.sh` if
 `plugins/*/skills/` was touched + ensure `static-analysis` build passes locally.
 
 ### 3.9 New external technology integration (cache, DB dialect, metrics backend, broker, …)
@@ -420,7 +420,7 @@ producing code must validate the diff against this list before returning.
 12. **Tests**: PIT mutation score ≥ 75 %; Jacoco ≥ 85 % line / ≥ 75 % branch
     per class, enforced by the jacoco `check` goal in the build (`ci`
     `pom.xml.tmpl`); no `@MockitoBean` (legacy `@MockBean`) on the class
-    under test; right-boundary mocking (`unit-tests`, `quality-review`).
+    under test; right-boundary mocking (`unit-tests`, `java-review`).
 13. **Static analysis** is non-skippable in the Maven build
     (`static-analysis`).
 14. **Generated sources** under `target/generated-sources/**` are excluded

@@ -23,55 +23,22 @@ bash context/validate-context.sh
 ### Find things fast
 
 ```bash
-# List all skills
-ls plugins/*/skills/
+# List all skills and their topics
+ls plugins/*/skills/ plugins/*/skills/*/references/
 
 # Search skill content by keyword
 grep -r "idempotent" plugins/*/skills/ --include="*.md" -l
 
-# Find which skills depend on a given skill
-grep -r "depends_on.*messaging" plugins/*/skills/ --include="*.md"
+# Topic metadata (skill, tier, dependencies, review date) is in one file
+grep -n -A 20 '"messaging": {' tools/catalogue.json
 
-# Find skills that ship templates
-grep -rl "ships_templates: true" plugins/*/skills/
-
-# Find all HITL skills
-grep -rl "hitl: true" plugins/*/skills/
+# Find topics that ship templates
+ls -d plugins/*/skills/*/assets/*/
 ```
 
-### Create a new skill scaffold
+### Add a topic
 
-```bash
-SKILL=my-skill
-P=ai-toolkit-java-design   # pick the plugin that owns the skill's phase
-mkdir -p plugins/$P/skills/$SKILL/templates
-cat > plugins/$P/skills/$SKILL/SKILL.md << 'EOF'
----
-name: my-skill
-description: One paragraph — what this skill prescribes and why. Use when <the situation that should trigger it>.
-tier: should
-applies_to: [rest, event, monolith]
-depends_on: [code-structure]
-ships_templates: false
-hitl: false
-version: 0.1.0
-last_reviewed: 2026-07-07
----
-
-# My Skill
-
-## 1. Purpose
-
-## 2. Rules
-
-## 3. Do / Don't
-
-## 4. Examples
-EOF
-
-# Then validate:
-bash tools/validate-skills.sh
-```
+Follow [`AUTHORING.md`](./AUTHORING.md) §6, then run `bash tools/validate-skills.sh`.
 
 ---
 

@@ -1,0 +1,22 @@
+{
+  "name": "ai-toolkit-python",
+  "description": "Experimental — Python 3.14 (3.12+) / FastAPI standards as two skills — python-develop (design, build and test) and python-operate — plus optional task agents and a routing hook.",
+  "version": "2.0.0",
+  "author": {
+    "name": "oriddd"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/oriddd/ai-toolkit",
+  "homepage": "https://github.com/oriddd/ai-toolkit",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "engineering-standards",
+    "python",
+    "fastapi"
+  ],
+  "skills": [
+    "./skills/python-develop",
+    "./skills/python-operate"
+  ]
+}
