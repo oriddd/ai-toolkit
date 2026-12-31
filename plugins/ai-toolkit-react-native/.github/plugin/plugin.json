@@ -1,0 +1,22 @@
+{
+  "name": "ai-toolkit-react-native",
+  "description": "Experimental — React Native standards as two skills — react-native-develop (design, build and test) and react-native-operate — plus optional task agents and a routing hook.",
+  "version": "2.0.0",
+  "author": {
+    "name": "oriddd"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/oriddd/ai-toolkit",
+  "homepage": "https://github.com/oriddd/ai-toolkit",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "engineering-standards",
+    "react-native",
+    "expo"
+  ],
+  "skills": [
+    "./skills/react-native-develop",
+    "./skills/react-native-operate"
+  ]
+}

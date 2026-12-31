@@ -1,7 +1,7 @@
 {
   "name": "ai-toolkit",
   "metadata": {
-    "description": "Engineering standards as Claude Code plugins, organised by delivery phase and language — skills, task agents and routing hooks.",
+    "description": "Engineering standards as a few skills per language, each with on-demand references, plus optional task agents and routing hooks.",
     "version": "2.4.0"
   },
   "owner": {
@@ -9,135 +9,27 @@
   },
   "plugins": [
     {
-      "name": "ai-toolkit-docs",
-      "source": "./plugins/ai-toolkit-docs",
-      "description": "Language-neutral documentation — ADRs and docs-as-code, UML/Mermaid diagrams, and project context templates with a validator.",
+      "name": "ai-toolkit-general",
+      "source": "./plugins/ai-toolkit-general",
+      "description": "Language-neutral standards as three skills — completion-gate (definition of done), delivery-workflow (commits, PRs, releases, delegation) and project-docs (ADRs, diagrams, context) — plus a commit guard hook.",
       "category": "development"
     },
     {
       "name": "ai-toolkit-java",
       "source": "./plugins/ai-toolkit-java",
-      "description": "Java 21 / Spring Boot — installs the whole Java toolkit: design, build, quality and ops skills plus the neutral workflow, docs and quality plugins. Task agents (`ai-toolkit-java-agents`) and the repo scaffolder (`ai-toolkit-java-scaffold`) stay optional.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-agents",
-      "source": "./plugins/ai-toolkit-java-agents",
-      "description": "Java task agents that compose the Java skills — new endpoint, feature, Kafka consumer, metric, client, validation, refactor, code review, repo scaffold, context update, and the parallel test-writer worker. Requires the java-* plugins.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-build",
-      "source": "./plugins/ai-toolkit-java-build",
-      "description": "Java 21 / Spring Boot implementation phase — exceptions, validation, permissions, persistence, messaging, external clients, resilience, security and privacy.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-design",
-      "source": "./plugins/ai-toolkit-java-design",
-      "description": "Java 21 / Spring Boot design phase — package structure, strategy/registry, ports and adapters, domain modeling, Spring conventions and REST API design. Ships the Java routing hook. Part of the `ai-toolkit-java` set — install that to get the whole language.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-ops",
-      "source": "./plugins/ai-toolkit-java-ops",
-      "description": "Java 21 / Spring Boot build-and-run phase — Jenkins and GitHub Actions CI, Helm CD, observability, request metrics, health indicators, graceful shutdown, local dev.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-quality",
-      "source": "./plugins/ai-toolkit-java-quality",
-      "description": "Java 21 / Spring Boot quality phase — unit/component/integration/contract tests, static analysis, quality review and refactoring playbook.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-java-scaffold",
-      "source": "./plugins/ai-toolkit-java-scaffold",
-      "description": "Java 21 / Spring Boot new-repository scaffolding — project-type selection and the create-repo scaffolder.",
+      "description": "Java 21 / Spring Boot standards as three skills — java-develop (design, build and test), java-review and java-operate — plus optional task agents and a routing hook.",
       "category": "development"
     },
     {
       "name": "ai-toolkit-python",
       "source": "./plugins/ai-toolkit-python",
-      "description": "Experimental — Python 3.14 (3.12+) / FastAPI — installs the whole Python toolkit: design, build, quality and ops skills plus the neutral workflow, docs and quality plugins. Task agents (`ai-toolkit-python-agents`) stay optional.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-python-agents",
-      "source": "./plugins/ai-toolkit-python-agents",
-      "description": "Experimental — Python task agents that compose the python-* skills — new endpoint, feature, refactor, code review and the parallel test-writer worker. Requires the python-* plugins.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-python-build",
-      "source": "./plugins/ai-toolkit-python-build",
-      "description": "Experimental — Python 3.14 (3.12+) / FastAPI build phase — typed errors with problem+json, pydantic validation, SQLAlchemy 2.0 persistence, outbound HTTP clients, security and messaging (outbox, idempotent consumer).",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-python-design",
-      "source": "./plugins/ai-toolkit-python-design",
-      "description": "Experimental — Python 3.14 (3.12+) / FastAPI design phase — src layout, layering, dependency injection, settings and REST conventions; ships the Python routing hook. Part of the `ai-toolkit-python` set — install that to get the whole language.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-python-ops",
-      "source": "./plugins/ai-toolkit-python-ops",
-      "description": "Experimental — Python ops phase — GitHub Actions with uv, hardened Dockerfile, Helm chart and graceful shutdown on Kubernetes, structlog, OpenTelemetry and Prometheus observability.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-python-quality",
-      "source": "./plugins/ai-toolkit-python-quality",
-      "description": "Experimental — Python quality phase — pytest unit and integration tests, ruff and mypy static analysis.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-quality",
-      "source": "./plugins/ai-toolkit-quality",
-      "description": "Language-neutral definition of done — the completion gate (build, tests, static analysis, standards, coverage, Sonar, no commit until asked), code hygiene (no needless comments, dead code or redundant tests) and the Sonar quality gate.",
+      "description": "Experimental — Python 3.14 (3.12+) / FastAPI standards as two skills — python-develop (design, build and test) and python-operate — plus optional task agents and a routing hook.",
       "category": "development"
     },
     {
       "name": "ai-toolkit-react-native",
       "source": "./plugins/ai-toolkit-react-native",
-      "description": "Experimental — React Native — installs the whole React Native toolkit: design, build, quality and ops skills plus the neutral workflow, docs and quality plugins. Task agents (`ai-toolkit-react-native-agents`) stay optional.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-react-native-agents",
-      "source": "./plugins/ai-toolkit-react-native-agents",
-      "description": "Experimental — React Native task agents that compose the react-native-* skills — new screen, feature, refactor, code review and the parallel test-writer worker. Requires the react-native-* plugins.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-react-native-build",
-      "source": "./plugins/ai-toolkit-react-native-build",
-      "description": "Experimental — React Native build phase: typed error handling, schema-based input validation, mobile security, permissions and push.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-react-native-design",
-      "source": "./plugins/ai-toolkit-react-native-design",
-      "description": "Experimental — React Native design phase: feature-based code structure, server/client state and data layer, plus the React Native routing hook. Part of the `ai-toolkit-react-native` set — install that to get the whole language.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-react-native-ops",
-      "source": "./plugins/ai-toolkit-react-native-ops",
-      "description": "Experimental — React Native ops phase: GitHub Actions CI with EAS or Fastlane, app config variants and OTA updates, plus Sentry observability.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-react-native-quality",
-      "source": "./plugins/ai-toolkit-react-native-quality",
-      "description": "Experimental — React Native quality phase: Jest and RNTL unit tests, static analysis gates and Maestro E2E.",
-      "category": "development"
-    },
-    {
-      "name": "ai-toolkit-workflow",
-      "source": "./plugins/ai-toolkit-workflow",
-      "description": "Language-neutral delivery workflow — Conventional Commits, PR descriptions, release versioning and parallel delegation to subagents. Works with any stack; install it everywhere.",
+      "description": "Experimental — React Native standards as two skills — react-native-develop (design, build and test) and react-native-operate — plus optional task agents and a routing hook.",
       "category": "development"
     }
   ]

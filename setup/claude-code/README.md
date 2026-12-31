@@ -9,35 +9,17 @@ finished.
 ```
 /plugin marketplace add oriddd/ai-toolkit
 /plugin install ai-toolkit-java@ai-toolkit             # or ai-toolkit-python / ai-toolkit-react-native
-/plugin install ai-toolkit-java-agents@ai-toolkit      # optional: task agents for that language
 /reload-plugins
 ```
 
-Installing a language's plugin pulls in everything that language needs through plugin dependencies. You do not
-install the phase plugins one by one.
-
-| You install | You also get (dependencies) |
-| --- | --- |
-| `ai-toolkit-java` | `-java-design`, `-java-build`, `-java-quality`, `-java-ops`, `ai-toolkit-docs`, `ai-toolkit-workflow`, `ai-toolkit-quality` |
-| `ai-toolkit-python` | `-python-design`, `-python-build`, `-python-quality`, `-python-ops`, `ai-toolkit-docs`, `ai-toolkit-workflow`, `ai-toolkit-quality` |
-| `ai-toolkit-react-native` | `-react-native-design`, `-react-native-build`, `-react-native-quality`, `-react-native-ops`, `ai-toolkit-docs`, `ai-toolkit-workflow`, `ai-toolkit-quality` |
-| `ai-toolkit-<lang>-agents` | that language's design, build, quality and ops plugins, `ai-toolkit-docs`; the Java agents also `ai-toolkit-java-scaffold` |
-| `ai-toolkit-java-scaffold` | `-java-design`, `-java-build`, `-java-quality`, `-java-ops`, `ai-toolkit-docs` |
-| `ai-toolkit-docs` | `ai-toolkit-workflow` (and so `ai-toolkit-quality`) |
-| `ai-toolkit-workflow` | `ai-toolkit-quality` |
-| `ai-toolkit-quality` | — |
+Installing a language's plugin also installs `ai-toolkit-general` through plugin dependencies. Task agents and the routing hook
+are part of the language plugin.
 
 A language's routing table is injected only when the project is that language (`pom.xml` / `build.gradle(.kts)` / `settings.gradle(.kts)`,
 `pyproject.toml` / `requirements*.txt` / `setup.py` / `setup.cfg` / `Pipfile`, or a `package.json` that contains `react-native`).
 Detection looks at the project root and one workspace level down (`*/`, `apps/*`, `packages/*`, `services/*`), so
 monorepos are routed too. The Java table is also injected in an empty project folder (only README/LICENSE/`.git`), so the
 "new service from scratch" route is visible before any build file exists.
-
-## Phase plugins on their own
-
-Each phase plugin declares the plugins its skills depend on, so `ai-toolkit-java-build` alone also installs
-`-java-design`, `-java-ops`, `-java-quality` and `ai-toolkit-workflow`. The order is design → quality → ops → build; `-design` depends only on the
-neutral `ai-toolkit-quality` (its routing table cites `completion-gate`). `validate-skills.sh` fails a skill dependency its plugin does not declare, and any dependency cycle.
 
 ## For a whole team
 
@@ -55,8 +37,8 @@ install command once (or accepts the trust prompt) — plugins from an external 
 
 ```
 claude plugin marketplace update ai-toolkit          # refresh the catalogue
-claude plugin update ai-toolkit-java-design@ai-toolkit
-claude plugin uninstall ai-toolkit-java-design@ai-toolkit
+claude plugin update ai-toolkit-java@ai-toolkit
+claude plugin uninstall ai-toolkit-java@ai-toolkit
 ```
 
 In a session use `/plugin` (Marketplaces / Installed tabs), then `/reload-plugins`. Auto-update is off by default for
@@ -69,15 +51,15 @@ delivered to installed users — CI (`tools/check-versions.sh`) enforces the bum
 
 If you previously copied these skills or agents into `~/.claude/skills` or `~/.claude/agents` (for example by copying them by hand), those copies are **not** updated by the marketplace and they win name lookups:
 user-level agents outrank plugin agents, and a bare `Skill("code-structure")` can load the stale copy instead of
-`ai-toolkit-java-design:code-structure`. They also double the context cost.
+`ai-toolkit-java:java-develop` → `references/code-structure.md`. They also double the context cost.
 
-`ai-toolkit-workflow` warns at session start when it finds such copies. To clean them up safely (dry run first; with
+`ai-toolkit-general` warns at session start when it finds such copies. To clean them up safely (dry run first; with
 `--apply` they are moved to a timestamped backup folder, nothing is deleted). Each match is marked `[copy]` when it carries
 the toolkit's own frontmatter/header, or `[custom?]` when it only shares a name — `--apply` moves only `[copy]` items;
 add `--all` to move the others too:
 
 ```
-S="$(ls -d ~/.claude/plugins/cache/ai-toolkit/ai-toolkit-workflow/*/ | sort -V | tail -1)scripts/remove-old-copies.sh"
+S="$(ls -d ~/.claude/plugins/cache/ai-toolkit/ai-toolkit-general/*/ | sort -V | tail -1)scripts/remove-old-copies.sh"
 bash "$S"            # list
 bash "$S" --apply    # move [copy] items to ~/.claude/ai-toolkit-old-copies-backup-<timestamp>/
 ```
@@ -86,13 +68,11 @@ Only move copies you did not customise: an old copy you edited yourself is still
 
 ## Context budget
 
-Every installed skill and agent adds its description to the session's skill listing, which Claude Code caps at about 1 %
-of the context window. With everything installed that is roughly 6–7k tokens (measured from names plus descriptions at about 4 characters per token),
-so **install only the languages you use** (about 3–4k tokens for Java, 1–1.5k each for Python and React Native, under 1k for the neutral plugins). If descriptions are cut short in your setup, raise
-`skillListingBudgetFraction` in your settings or install fewer plugins.
+Every installed skill and agent adds its description to the session's skill listing, which Claude Code caps at about 1 % of the
+context window. There are only ten skills, but agents count too, so still **install only the languages you use**.
 
-Skill *bodies* are not part of this budget: a body loads only when the skill is invoked, and the largest skills keep their
-code-heavy sections in `references/` files that load only when that part of the work needs them.
+Skill *bodies* are not part of this budget: `SKILL.md` loads when the skill is invoked, and a topic in `references/` loads only
+when it is read.
 
 ## Windows
 
@@ -103,7 +83,7 @@ cloned with CRLF). Without bash the hooks fail non-blocking and the commit guard
 
 ## What the commit guard does and does not do
 
-`ai-toolkit-workflow` registers a `PreToolUse` hook that asks for confirmation, in Claude's Bash tool, before:
+`ai-toolkit-general` registers a `PreToolUse` hook that asks for confirmation, in Claude's Bash tool, before:
 
 - **commits and history rewrites:** `git commit|push|tag|rebase|merge|cherry-pick|am|revert`, `git reset --hard|--merge|--keep|--soft`
   (and a reset to a commit such as `HEAD~1`), `git pull --rebase`, `git branch -f`, `git checkout -B`, `git switch -C`,
@@ -142,6 +122,6 @@ pass `--permission-prompt-tool <mcp-tool>` so your own tool answers the prompt.
 
 ## Tuning the routing
 
-Each language's routing table is `plugins/ai-toolkit-<lang>-design/hooks/routing.md` (neutral rules:
-`plugins/ai-toolkit-workflow/hooks/routing.md`); keep each under ~400 words, they are injected every session. If a skill is
-still skipped, tighten its `description:` with a `Use when …` trigger (enforced by `tools/validate-skills.sh`).
+Each language's routing table is `plugins/ai-toolkit-<lang>/hooks/routing.md` (neutral rules:
+`plugins/ai-toolkit-general/hooks/routing.md`); keep each under ~400 words, they are injected every session. If a topic is
+still skipped, tighten its `when` in `tools/catalogue.json`, which generates the table in `SKILL.md`.

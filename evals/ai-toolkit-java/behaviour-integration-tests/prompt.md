@@ -1,0 +1,10 @@
+---
+description: "applying `integration-tests` changes the answer — compare the with/without-plugin scores"
+tags: [behaviour]
+plugins: ["../../../plugins/ai-toolkit-java", "../../../plugins/ai-toolkit-general"]
+max_turns: 12
+timeout_seconds: 600
+allowed_tools: [Skill, Read, Glob, Grep]
+---
+
+Write an integration test for my Spring Boot 3 InvoiceRepository against a real PostgreSQL. Show the code in your reply. Do not create files.

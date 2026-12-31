@@ -1,0 +1,1678 @@
+{
+  "context-maintenance": {
+    "plugin": "ai-toolkit-general",
+    "skill": "project-docs",
+    "group": "Documentation",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [
+      "documentation-and-adr"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Maintain project context documentation including architecture, standards, build plans, and progress tracking.",
+    "when": "When adding features, changing architecture, or updating project status to keep context up-to-date for AI assistants and team members."
+  },
+  "documentation-and-adr": {
+    "plugin": "ai-toolkit-general",
+    "skill": "project-docs",
+    "group": "Documentation",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [
+      "uml-diagram"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Docs as code for any language — README, CONTRIBUTING, ARCHITECTURE with C4 diagrams (hand-written Mermaid by default, PlantUML/Structurizr optional), ADRs under docs/adr/, per-use-case sequence diagrams.",
+    "when": "When a repo is created or a non-trivial design choice is made."
+  },
+  "uml-diagram": {
+    "plugin": "ai-toolkit-general",
+    "skill": "project-docs",
+    "group": "Documentation",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Create and maintain UML diagrams using Mermaid to visualize system architecture, component relationships, and interaction flows. Renders natively on GitHub/GitLab without external tools.",
+    "when": "When documenting system design, explaining complex flows, or updating architecture documentation."
+  },
+  "data-privacy": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "persistence",
+      "observability",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Handle PII (Personally Identifiable Information) and GDPR requirements in a Java microservice — field-level encryption, masking in logs, data retention/TTL, right-to-be-forgotten (delete/anonymize), and data-privacy-by-design principles.",
+    "when": "Whenever a service processes user data."
+  },
+  "exception-handling": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": false,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot error contract — typed domain exception hierarchy, static ExceptionMessages catalogue, @RestControllerAdvice mapping each exception to an RFC 9457 ProblemDetail.",
+    "when": "When throwing, adding or mapping any exception or error response; never throw a raw RuntimeException."
+  },
+  "external-client": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "observability",
+      "pluggable-architecture"
+    ],
+    "hitl": true,
+    "version": "2.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot: SDK-style package for a downstream HTTP service — Service facade, CoreService, thin RestClient Client, request builders, response parsers/verifiers, Config, OAuth2 client credentials.",
+    "when": "When a new downstream HTTP dependency or external API is introduced."
+  },
+  "input-validation": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "exception-handling",
+      "spring-boot-conventions",
+      "validation-pattern"
+    ],
+    "hitl": true,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot input validation — Jakarta ConstraintValidator for field/parameter rules, Spring Validator for cross-field rules, custom annotations, injected rule beans, @InitBinder registration.",
+    "when": "When writing or changing any validation rule; no ad-hoc guards. Theory: `validation-pattern`."
+  },
+  "messaging": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "observability",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot Kafka or RabbitMQ — idempotent consumer, transactional outbox, dead-letter topic and redelivery, schema management (Avro/Protobuf/JSON-Schema), concurrency, exactly-once scope.",
+    "when": "When a service publishes or consumes events or commands (Kafka, RabbitMQ, outbox, dead-letter topic)."
+  },
+  "permissions": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "exception-handling",
+      "strategy-registry-pattern"
+    ],
+    "hitl": false,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot authorization via Strategy + Handler — PermissionsHandler dispatches by caller context (user, service account, external system) to PermissionsCheckStrategy beans.",
+    "when": "When deciding who may call an endpoint (admins, resource owner, service-account scopes)."
+  },
+  "persistence": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot persistence — Spring Data JPA repositories and entities, Flyway migrations, transaction boundaries, optimistic locking, auditing, soft deletes, Specifications.",
+    "when": "When a service needs durable storage or a new entity, aggregate, migration or query."
+  },
+  "rate-limiting": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "observability",
+      "external-client",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot: Protect the service from abuse and ensure fair usage using rate-limiting strategies. Covers client-side rate limiting (token bucket), server-side enforcement (Bucket4j, Resilience4j), and distributed rate limiting with Redis.",
+    "when": "When an endpoint or client call must be throttled."
+  },
+  "resilience-patterns": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "external-client"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot stability with Resilience4j — timeouts, bulkheads, circuit breakers, fallbacks, fail-fast.",
+    "when": "When a downstream call needs protection from slow or failing dependencies or cascading failures. For rate limiting use `rate-limiting`."
+  },
+  "sdk-publishing": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "library"
+    ],
+    "depends_on": [
+      "release-versioning",
+      "static-analysis"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot library or starter — auto-configuration with @ConditionalOnMissingBean defaults, configuration metadata, minimal API surface, semantic versioning, deprecation policy.",
+    "when": "When extracting shared code into its own artifact (client SDK, domain library, in-house starter)."
+  },
+  "security-hardening": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "permissions"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot security beyond authn/authz — OWASP Top 10 checklist, CORS, security headers, secret management, dependency scanning, image signing.",
+    "when": "When a service exposes a public endpoint or handles sensitive data."
+  },
+  "validation-pattern": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "foundational",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "spring-boot-conventions"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot: background and rationale for input validation — why rules live in annotations, validators and rule beans, message design and testing strategy.",
+    "when": "When deciding how to externalize validation from business code; to write a validator apply `input-validation`."
+  },
+  "api-design": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot REST API design — resources and URLs, HTTP verbs, status codes, versioning, pagination/filtering/sorting, deprecation headers, RFC 9457 errors, OpenAPI-first vs code-first.",
+    "when": "When designing a new endpoint or reviewing an existing API."
+  },
+  "async-api-patterns": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot long-running operations — submit-poll-result jobs, webhooks, SSE, job state, cleanup of abandoned jobs, idempotent submits.",
+    "when": "When an endpoint would run longer than ~2 seconds or must return a job handle instead of blocking."
+  },
+  "code-structure": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "testable-code-principles"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot package hierarchy and layering — controller/operation/service, filter + recorder; every class a small, testable LEGO brick. Runtime-selected behaviour: `strategy-registry-pattern`.",
+    "when": "Before creating or editing ANY Java class, package, controller, service or operation."
+  },
+  "domain-modeling": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot tactical DDD — bounded context, aggregate root, entity, value object, domain event, domain service, repository, anti-corruption layer, specification.",
+    "when": "During initial design or when adding a new aggregate to a service."
+  },
+  "feature-flags": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot feature toggles — local config toggles, remote providers (Unleash, LaunchDarkly), toggle-at-the-edge vs toggle-in-logic, flag lifecycle and cleanup.",
+    "when": "When a change must be toggled at runtime or released dark."
+  },
+  "openapi-first-codegen": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest"
+    ],
+    "depends_on": [
+      "api-design"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot OpenAPI-first — generate controllers and DTOs from api.yaml with openapi-generator-maven-plugin, exclude generated code from coverage and analysis, keep generated DTOs inside the controller.",
+    "when": "When the spec should be the single source of truth."
+  },
+  "pattern-selection": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": true,
+    "version": "1.0",
+    "last_reviewed": "2026-11-03",
+    "summary": "Java / Spring Boot: choose the smallest pattern that fits the actual scale — decision tables for clients, operations and layers, over-engineering red flags.",
+    "when": "Before introducing any new layer, pattern, client package or abstraction."
+  },
+  "pluggable-architecture": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "spring-boot-conventions"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot ports and adapters — every external technology (cache, DB, broker, metrics, object store, secrets, identity) behind a port, with adapters chosen by configuration via conditional beans.",
+    "when": "Before writing ANY code that talks to an external tool or technology."
+  },
+  "response-layout": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "spring-boot-conventions",
+      "strategy-registry-pattern"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot ?layout= parameter (summary/detailed/full) via Strategy + Handler + Registry — one LayoutStrategy per field set.",
+    "when": "When an endpoint must return different field sets on request. For API versions or projections use `response-mapper`."
+  },
+  "response-mapper": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "spring-boot-conventions",
+      "strategy-registry-pattern"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot API versioning and response projections via Strategy + Handler + Registry — version resolved from the URI or the Accept header; one MapperStrategy per version.",
+    "when": "When an API serves several versions or projections. For ?layout= use `response-layout`."
+  },
+  "spring-boot-conventions": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure"
+    ],
+    "hitl": false,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot 3 idioms — @ConfigurationProperties over @Value, profiles, conditional beans, @Async with named executors, caching, pagination, idempotency, application events.",
+    "when": "Whenever a Spring Boot feature is used: configuration properties, profiles, `@Async`, scheduling, caching, pagination, application events."
+  },
+  "strategy-registry-pattern": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "foundational",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "spring-boot-conventions"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot Strategy + Registry + Handler for runtime-selected behaviour — add a strategy class, never edit the dispatcher (Open/Closed).",
+    "when": "When several implementations are chosen at runtime by URI, caller, parameter or version. Not for plain validation."
+  },
+  "testable-code-principles": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot testability principles — small LEGO-brick classes, names over comments, SOLID mapped to testing, no static methods, global state or hidden side effects.",
+    "when": "Before writing a new class or when reviewing code quality. Package layout lives in `code-structure`."
+  },
+  "cd": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "ci"
+    ],
+    "hitl": false,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot Helm chart for Kubernetes — hardened security context, Actuator liveness/readiness probes, HPA, Prometheus ServiceMonitor, credentials Secret, umbrella-chart registry support.",
+    "when": "When adding or changing the Kubernetes / Helm deployment of a service."
+  },
+  "ci": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "static-analysis"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java 21 / Spring Boot CI with Jenkins — declarative Jenkinsfile, multi-stage Dockerfile, Maven build.",
+    "when": "When bootstrapping a repo or moving a service onto a standard Jenkins pipeline. For GitHub Actions use `github-actions-ci`."
+  },
+  "github-actions-ci": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "static-analysis"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot CI on GitHub Actions — build, test, image, release, commit-lint and dependency-scan workflows on GitHub-hosted runners.",
+    "when": "When the repo builds on GitHub Actions; do not also load `ci` (Jenkins) — pick one per repo."
+  },
+  "graceful-shutdown": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot graceful shutdown — drain in-flight requests, async work, consumers and clients on Kubernetes pod termination.",
+    "when": "When a new service is created or a rolling update shows 5xx spikes."
+  },
+  "health-indicator": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "cd",
+      "observability"
+    ],
+    "hitl": true,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot Actuator readiness HealthIndicator for a downstream dependency, wired into the readiness group and Helm chart; asks for name, URL, endpoint, status and interval.",
+    "when": "When adding a readiness check for a downstream dependency."
+  },
+  "local-dev-experience": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot inner loop in under 5 minutes — docker-compose for dependencies, Makefile/Justfile, .devcontainer, .editorconfig, pre-commit hooks (format, lint, fast tests, secrets scan).",
+    "when": "When a repo is created or local setup is slow or unreliable."
+  },
+  "observability": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "pluggable-architecture"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot observability — Micrometer + Prometheus metrics, JSON logs with MDC correlation IDs, OpenTelemetry traces, SLI/SLO conventions.",
+    "when": "When a new service is created or production issues cannot be debugged. Per-endpoint timers live in `request-metrics`."
+  },
+  "request-metrics": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "observability",
+      "spring-boot-conventions",
+      "strategy-registry-pattern"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot per-endpoint Micrometer timers via Filter + Recorder + Parser — one OncePerRequestFilter, one MetricsRecorder per use case, pluggable tag parsers.",
+    "when": "When adding a timed, domain-meaningful endpoint metric. General logs, traces and metrics wiring is `observability`."
+  },
+  "adapter-contract-tests": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "pluggable-architecture",
+      "unit-tests"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot adapter contract tests — one abstract, vendor-neutral suite (TCK) per port, subclassed by every adapter (often with Testcontainers) so swapping a provider cannot change behaviour.",
+    "when": "When a port gains a new adapter or an adapter changes."
+  },
+  "component-tests": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "monolith"
+    ],
+    "depends_on": [
+      "unit-tests"
+    ],
+    "hitl": false,
+    "version": "1.3",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot component tests — boot the full context with a test profile, replace external collaborators with deterministic doubles, exercise the HTTP API end to end via TestRestTemplate.",
+    "when": "When adding a REST endpoint or use case."
+  },
+  "golden-path": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-review",
+    "group": "Review",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "quality-review"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-17",
+    "summary": "The Java / Spring Boot golden path — the apply-order of the skills and the 24 non-negotiables every diff must satisfy.",
+    "when": "When planning a change (which topics, in which order), when validating a finished diff, and when reviewing against the 24 non-negotiables."
+  },
+  "integration-tests": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "monolith"
+    ],
+    "depends_on": [
+      "component-tests"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot integration tests against real dependencies (DB, broker, object store, mocked HTTP) with Testcontainers, Surefire/Failsafe split, optional Pact contracts.",
+    "when": "When behaviour depends on real downstream semantics that component tests cannot prove."
+  },
+  "quality-review": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-review",
+    "group": "Review",
+    "core": true,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "unit-tests",
+      "static-analysis",
+      "testable-code-principles"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-11",
+    "summary": "Java / Spring Boot code review of a class, package or PR — SOLID, clean code, LEGO-brick packaging, testability anti-patterns, exception/logging/concurrency conventions, test quality and coverage — with concrete fixes.",
+    "when": "Before opening a PR or when refactoring legacy code."
+  },
+  "refactoring-playbook": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-review",
+    "group": "Review",
+    "core": false,
+    "tier": "may",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "quality-review"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot step-by-step migrations — @Value to @ConfigurationProperties, type switches to Strategy + Handler, RestTemplate to RestClient/WebClient, hand-rolled retry to Resilience4j, @MockBean to boundary fakes.",
+    "when": "When migrating legacy code step by step, during a review or before a major version bump."
+  },
+  "static-analysis": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot static analysis wired into Maven so violations break the build — Spotless, SpotBugs, Error-Prone, NullAway, Checkstyle, Sonar profile.",
+    "when": "When a repo is created or a lint, format or analysis rule is added or fails."
+  },
+  "unit-tests": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "code-structure",
+      "testable-code-principles"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot JUnit 5 + Mockito unit tests — positive, negative and edge cases, every error branch, methodName_condition_expectedResult naming, Jacoco and PIT gates.",
+    "when": "When a class is created or changed in src/main/java, or coverage is below the threshold."
+  },
+  "create-repo": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "New repository",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [
+      "project-types",
+      "code-structure",
+      "ci",
+      "cd",
+      "local-dev-experience"
+    ],
+    "hitl": true,
+    "version": "1.4",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot repository scaffolder — asks for project metadata, then applies ci, cd and code-structure to produce Jenkinsfile, Dockerfile, pom.xml, Helm chart, package skeleton and README.",
+    "when": "Only to create a brand-new repository, never to change an existing one."
+  },
+  "project-types": {
+    "plugin": "ai-toolkit-java",
+    "skill": "java-operate",
+    "group": "New repository",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith"
+    ],
+    "depends_on": [],
+    "hitl": true,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Java / Spring Boot meta-skill — picks the skill set for the kind of service: synchronous REST, event-driven, scheduler/batch, library/SDK, or monolith with microservice bones.",
+    "when": "As the entry point before invoking `create-repo`."
+  },
+  "python-error-handling": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli",
+      "library"
+    ],
+    "depends_on": [
+      "python-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Python / FastAPI error contract — typed exception hierarchy, error-code and message catalogue, ONE handler mapping errors to RFC 9457 problem+json.",
+    "when": "When raising, adding or mapping any exception or error response. For request validation use `python-input-validation`."
+  },
+  "python-external-client": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli"
+    ],
+    "depends_on": [
+      "python-code-structure",
+      "python-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python / FastAPI outbound HTTP client — one httpx.AsyncClient per dependency with explicit timeouts, a Protocol port, tenacity retries for idempotent calls only, error mapping to typed domain errors, respx tests.",
+    "when": "When a service starts calling another HTTP API or an existing client is changed."
+  },
+  "python-input-validation": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli"
+    ],
+    "depends_on": [
+      "python-code-structure",
+      "python-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python input validation with pydantic v2 — Field constraints and validated types, model validators for cross-field rules, injectable rule objects, custom messages.",
+    "when": "When adding or changing any validation rule; never ad-hoc if/raise guards in routers or services."
+  },
+  "python-messaging": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-code-structure",
+      "python-persistence",
+      "python-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python async messaging — transactional outbox written in the use case's unit of work, one active relay (advisory lock, FOR UPDATE SKIP LOCKED), an idempotent consumer keyed by event id, bounded retries, a dead-letter topic (aiokafka).",
+    "when": "When a Python service publishes or consumes domain events."
+  },
+  "python-persistence": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-code-structure",
+      "python-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python persistence with SQLAlchemy 2.0 (typed models, async sessions) and Alembic — repository per aggregate behind a Protocol, one unit-of-work boundary, optimistic locking.",
+    "when": "When adding storage, an entity, a migration or a query."
+  },
+  "python-security": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest"
+    ],
+    "depends_on": [
+      "python-code-structure",
+      "python-fastapi-conventions",
+      "python-error-handling"
+    ],
+    "hitl": true,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python / FastAPI security — JWT bearer authentication as a dependency, scope and object-level authorization, OWASP API Top 10 basics, secrets, CORS, docs exposure, dependency audit.",
+    "when": "When an endpoint needs authn/authz, a service handles untrusted input or secrets, or before exposing a service."
+  },
+  "python-code-structure": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli",
+      "library"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python 3.14 (3.12+) service layout — src layout, api/operations/services/clients/models/config layers, pydantic-settings, constructor injection, one-way dependencies.",
+    "when": "Before creating or editing ANY Python module, package, service or use case in a FastAPI, worker or CLI service."
+  },
+  "python-fastapi-conventions": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest"
+    ],
+    "depends_on": [
+      "python-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python FastAPI conventions — thin routers, Depends injection, explicit response models, one pagination contract, problem+json errors, lifespan-managed resources.",
+    "when": "When adding or changing an endpoint, router, dependency or app factory. Layout lives in `python-code-structure`."
+  },
+  "python-cd": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-ci",
+      "python-graceful-shutdown"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python / FastAPI Helm chart for Kubernetes — api and worker Deployments, Alembic migration hook Job, hardened security context, probes, HPA, PDB, ServiceMonitor, NetworkPolicy, OTel and proxy-header env.",
+    "when": "When deploying a Python service or worker to Kubernetes or changing its chart."
+  },
+  "python-ci": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli",
+      "library"
+    ],
+    "depends_on": [
+      "python-static-analysis",
+      "python-unit-tests"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python CI (3.14, 3.12+) — GitHub Actions with uv and caching, separate lint, type, unit and integration gates, plus a multi-stage, non-root Dockerfile.",
+    "when": "When bootstrapping a repo or moving a service onto the standard pipeline. Lint rules live in `python-static-analysis`."
+  },
+  "python-graceful-shutdown": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-ci"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python / FastAPI graceful shutdown on Kubernetes — uvicorn's SIGTERM drain and --timeout-graceful-shutdown, preStop sleep, the grace-period budget, lifespan closing tasks, clients and pools, and a SIGTERM-aware worker entrypoint.",
+    "when": "When deploying a Python service or worker to Kubernetes."
+  },
+  "python-observability": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python / FastAPI observability — structlog JSON logs with contextvars correlation IDs, OpenTelemetry traces, prometheus-client metrics with low-cardinality labels.",
+    "when": "When creating a service or when production issues cannot be debugged."
+  },
+  "python-integration-tests": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "worker"
+    ],
+    "depends_on": [
+      "python-unit-tests",
+      "python-persistence"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python integration tests with testcontainers-python (PostgreSQL, Redis, Kafka) and pytest markers separating unit from integration, including Alembic migration checks.",
+    "when": "When behaviour depends on real database or broker semantics that fakes cannot prove."
+  },
+  "python-static-analysis": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli",
+      "library"
+    ],
+    "depends_on": [
+      "python-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Python static analysis — ruff lint and format, mypy --strict, pre-commit, one pyproject.toml, all breaking the build.",
+    "when": "When a repo is created, a tool is configured, or a lint or type error needs resolving."
+  },
+  "python-unit-tests": {
+    "plugin": "ai-toolkit-python",
+    "skill": "python-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "worker",
+      "cli",
+      "library"
+    ],
+    "depends_on": [
+      "python-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-11",
+    "summary": "Python pytest unit tests — positive, negative and edge cases, method_condition_expectedResult naming, fixtures, fakes at the boundary, parametrize, coverage threshold.",
+    "when": "When a module is created or a behaviour changes. Real DB/broker tests live in `python-integration-tests`."
+  },
+  "code-hygiene": {
+    "plugin": "ai-toolkit-general",
+    "skill": "completion-gate",
+    "group": "Checks",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-18",
+    "summary": "Keep a diff minimal and self-explanatory — no comments restating code, no dead code, no speculative abstraction, no unrelated churn, no redundant tests.",
+    "when": "When reviewing your own diff before saying done, and before adding a comment, docstring or test."
+  },
+  "completion-gate": {
+    "plugin": "ai-toolkit-general",
+    "skill": "completion-gate",
+    "group": "Checks",
+    "core": true,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [
+      "code-hygiene",
+      "sonar-quality-gate"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Definition of done — never commit until asked; before saying done, prove build, full tests, static analysis, language standards, meaningful coverage, hygiene and Sonar with evidence.",
+    "when": "When finishing any code change, before reporting it done, and after every fix made during the check."
+  },
+  "sonar-quality-gate": {
+    "plugin": "ai-toolkit-general",
+    "skill": "completion-gate",
+    "group": "Checks",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Drive the SonarQube/SonarCloud new-code quality gate to green — bugs, vulnerabilities, smells, hotspots, duplication, coverage — without suppressing findings; report honestly if Sonar is unreachable.",
+    "when": "When the completion gate reaches Sonar or a pipeline's Sonar gate fails."
+  },
+  "react-native-error-handling": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure",
+      "react-native-state-and-data"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native error contract — typed AppError hierarchy, message catalogue, API-error mapping in one place, error boundaries, reporting hook.",
+    "when": "When throwing, mapping, displaying or reporting any failure. For input rules use `react-native-input-validation`."
+  },
+  "react-native-input-validation": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure",
+      "react-native-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native input validation with zod schemas in a validation layer, react-hook-form, cross-field rules, schemas shared with API types.",
+    "when": "When adding a form or field rule, or parsing external data (API, deep link, storage). Never ad-hoc if checks in components."
+  },
+  "react-native-permissions-and-push": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure",
+      "react-native-state-and-data",
+      "react-native-security"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native (Expo) runtime permissions and push — ask at point of use, denied vs blocked, permission strings via config plugins, expo-notifications token registration, Android channel, server send with receipts.",
+    "when": "When a feature needs camera, location, notifications or push."
+  },
+  "react-native-security": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Build",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure",
+      "react-native-input-validation"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native security baseline — tokens in Keychain/Keystore, no secrets in the JS bundle, deep-link validation, TLS and pinning stance, PII-free logging.",
+    "when": "When storing credentials, handling deep links, adding config or keys, or adding logs."
+  },
+  "react-native-code-structure": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native feature-based layout — Expo Router routes, TypeScript strict, path aliases, dependency direction, naming for screens, components, hooks and api.",
+    "when": "Before adding a screen, route, component, hook or feature folder. Data fetching lives in `react-native-state-and-data`."
+  },
+  "react-native-state-and-data": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Design",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native data layer — server state in TanStack Query behind one api client, client state in Zustand, query-key conventions, optimistic updates, offline/retry stance.",
+    "when": "When a screen needs remote data, a mutation, a cache, or shared UI/session state."
+  },
+  "react-native-app-config-and-updates": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-ci"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native (Expo) app config and OTA updates — app.config.ts variants per EAS profile (APP_VARIANT), fingerprint runtimeVersion, EAS Update channels and publish workflow, expo-doctor in CI, feature-flag stance.",
+    "when": "When adding an environment, changing app.config, or shipping an OTA update."
+  },
+  "react-native-ci": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-static-analysis",
+      "react-native-unit-tests"
+    ],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native CI/CD on GitHub Actions — cached installs, lint/type/test gates, EAS Build or Fastlane, versioning and build numbers, OTA update stance.",
+    "when": "When bootstrapping a pipeline, adding a release path, or changing build or versioning."
+  },
+  "react-native-observability": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-operate",
+    "group": "Run",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-error-handling",
+      "react-native-security",
+      "react-native-ci"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native observability — Sentry crash and performance monitoring, structured logging, analytics behind an interface, PII scrubbing, release health.",
+    "when": "When adding crash reporting, events, logging or tracing, or when production issues cannot be diagnosed."
+  },
+  "react-native-e2e-tests": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-unit-tests",
+      "react-native-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native end-to-end tests with Maestro — stable test IDs, deterministic test data, a clear E2E vs unit split.",
+    "when": "When a critical user journey needs device-level verification or a flow is flaky. Component and hook logic lives in `react-native-unit-tests`."
+  },
+  "react-native-static-analysis": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native static analysis — TypeScript strict, ESLint flat config, Prettier, boundary rules, lint-staged and husky, all breaking the CI build.",
+    "when": "When bootstrapping a repo, changing lint or tsc config, or fixing a violation."
+  },
+  "react-native-unit-tests": {
+    "plugin": "ai-toolkit-react-native",
+    "skill": "react-native-develop",
+    "group": "Test and static analysis",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "mobile"
+    ],
+    "depends_on": [
+      "react-native-code-structure",
+      "react-native-state-and-data",
+      "react-native-error-handling"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "React Native unit tests with Jest + React Native Testing Library — behaviour-focused queries, MSW for network, fakes over mocks, positive/negative/edge cases, coverage threshold.",
+    "when": "When a component, hook, schema or service is created or coverage drops."
+  },
+  "git-commit-conventions": {
+    "plugin": "ai-toolkit-general",
+    "skill": "delivery-workflow",
+    "group": "Delivery",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Git commits that stay reviewable and bisectable — Conventional Commit prefixes, small single-purpose commits that each build, subject/body format, commit-msg hook, squash-vs-preserve policy.",
+    "when": "When creating a commit, splitting work into commits, or preparing a branch for review."
+  },
+  "parallel-delegation": {
+    "plugin": "ai-toolkit-general",
+    "skill": "delivery-workflow",
+    "group": "Delivery",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [],
+    "hitl": false,
+    "version": "1.1",
+    "last_reviewed": "2026-11-15",
+    "summary": "When and how to hand work to subagents in parallel without conflicts — what is safe to delegate, how to brief a subagent, file ownership, verifying results.",
+    "when": "When a task spans two or more independent units or before dispatching any subagent; skip for small single-file changes."
+  },
+  "pr-description": {
+    "plugin": "ai-toolkit-general",
+    "skill": "delivery-workflow",
+    "group": "Delivery",
+    "core": false,
+    "tier": "should",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [
+      "git-commit-conventions"
+    ],
+    "hitl": false,
+    "version": "1.0",
+    "last_reviewed": "2026-11-15",
+    "summary": "Pull request descriptions — problem, solution, key changes, testing, notes; update the PR on any git host (GitHub, GitLab, Azure DevOps, Bitbucket) without clobbering concurrent edits.",
+    "when": "When creating a PR, updating its description, or summarising a branch for reviewers."
+  },
+  "release-versioning": {
+    "plugin": "ai-toolkit-general",
+    "skill": "delivery-workflow",
+    "group": "Delivery",
+    "core": false,
+    "tier": "must",
+    "applies_to": [
+      "rest",
+      "event",
+      "scheduler",
+      "library",
+      "monolith",
+      "worker",
+      "cli",
+      "mobile"
+    ],
+    "depends_on": [
+      "git-commit-conventions"
+    ],
+    "hitl": false,
+    "version": "1.2",
+    "last_reviewed": "2026-11-15",
+    "summary": "Release lifecycle — Conventional Commits, Semantic Versioning, automated CHANGELOG (release-please or semantic-release), git tag = artifact version, deprecation policy.",
+    "when": "When releasing a service or library or setting up its versioning."
+  }
+}

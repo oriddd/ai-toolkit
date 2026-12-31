@@ -1,7 +1,7 @@
 {
   "name": "ai-toolkit-react-native",
-  "description": "Experimental — React Native — installs the whole React Native toolkit: design, build, quality and ops skills plus the neutral workflow, docs and quality plugins. Task agents (`ai-toolkit-react-native-agents`) stay optional.",
-  "version": "1.1.0",
+  "description": "Experimental — React Native standards as two skills — react-native-develop (design, build and test) and react-native-operate — plus optional task agents and a routing hook.",
+  "version": "2.0.0",
   "author": {
     "name": "oriddd"
   },
@@ -12,15 +12,10 @@
     "claude-code",
     "skills",
     "engineering-standards",
-    "meta",
-    "react-native"
+    "react-native",
+    "expo"
   ],
   "dependencies": [
-    "ai-toolkit-react-native-design",
-    "ai-toolkit-react-native-build",
-    "ai-toolkit-react-native-quality",
-    "ai-toolkit-react-native-ops",
-    "ai-toolkit-workflow",
-    "ai-toolkit-docs"
+    "ai-toolkit-general"
   ]
 }

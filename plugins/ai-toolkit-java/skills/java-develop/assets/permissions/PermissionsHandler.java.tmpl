@@ -1,0 +1,35 @@
+package {{basePackage}}.permission;
+
+import {{basePackage}}.exception.ForbiddenException;
+import {{basePackage}}.exception.constants.ExceptionMessages;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+/**
+ * Dispatcher: resolves the caller context, routes to the matching strategy and lets it verify access.
+ * Mirrors permissions.md §5. `CallerContext`, `CallerContextResolver` and `PermissionsRegistry` live in this package
+ * (permissions.md §2, §3, §5a); adjust `resourceId` to your resource-id shape (permissions.md Phase 1 #3).
+ * Denials are the checked `ForbiddenException` from the exception-handling skill, built by `ExceptionMessages`.
+ */
+@Component
+@Slf4j
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class PermissionsHandler {
+
+    private final CallerContextResolver callerContextResolver;
+    private final PermissionsRegistry permissionsRegistry;
+
+    public void handle(final String resourceId) throws ForbiddenException {
+        final CallerContext ctx = callerContextResolver.resolve();
+        if (ctx == null) {
+            throw ExceptionMessages.callerContextNotFound();
+        }
+        final PermissionsCheckStrategy strategy = permissionsRegistry.getStrategy(ctx);
+        if (strategy == null) {
+            throw ExceptionMessages.unrecognizedCallerContext(ctx);   // ForbiddenException → 403
+        }
+        strategy.verifyPermissions(resourceId);
+    }
+}

@@ -1,0 +1,5 @@
+---
+type: tool_used
+tool: Read
+input_match: 'react-native-develop/references/react-native-e2e-tests\.md'
+---

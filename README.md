@@ -1,34 +1,29 @@
 # ai-toolkit
 
-A Claude Code **plugin marketplace** of engineering standards, organised by **delivery phase**
-and **language**: skills, task agents and routing hooks that make sure the standards are loaded
-before code is written.
+A **plugin marketplace** of engineering standards for Claude Code and GitHub Copilot: a few skills per language, each with a
+short `SKILL.md` and on-demand topic files in `references/`, plus optional task agents and routing hooks.
 
 ## Install
 
 ```
 /plugin marketplace add oriddd/ai-toolkit
 /plugin install ai-toolkit-java@ai-toolkit               # your language: java | python | react-native
-/plugin install ai-toolkit-java-agents@ai-toolkit        # optional: task agents
 ```
 
-Installing a language's plugin (`ai-toolkit-java`, `-python`, `-react-native`) pulls in its design, build, quality and ops plugins plus the neutral
-`workflow`, `quality` and `docs` plugins through plugin dependencies. A single phase plugin installs on its own too and brings only what its skills depend on. A language's routing table is injected only when the project
-is that language (detected from `pom.xml`, `pyproject.toml`, `package.json` with react-native, …). **Install only the
-languages you use** — every installed skill adds its description to each session. Details, team-wide setup, updates,
-Windows notes and the commit-guard limits: [`setup/claude-code/README.md`](./setup/claude-code/README.md).
+Installing a language's plugin also installs `ai-toolkit-general` through plugin dependencies. A language's routing table is
+injected only when the project is that language (detected from `pom.xml`, `pyproject.toml`, `package.json` with react-native, …).
+**Install only the languages you use.** Details, team-wide setup, updates, Windows notes and the commit-guard limits:
+[`setup/claude-code/README.md`](./setup/claude-code/README.md).
 
-| Phase | Neutral | Java | Python (experimental) | React Native (experimental) |
-| --- | --- | --- | --- | --- |
-| Workflow — commits, PRs, releases, delegation | `ai-toolkit-workflow` | | | |
-| Docs — ADRs, diagrams, context | `ai-toolkit-docs` | | | |
-| Quality gate — definition of done, hygiene, Sonar | `ai-toolkit-quality` | | | |
-| Design — structure, patterns, conventions | | `-java-design` | `-python-design` | `-react-native-design` |
-| Build — errors, validation, persistence, security | | `-java-build` | `-python-build` | `-react-native-build` |
-| Quality — tests, static analysis, review | | `-java-quality` | `-python-quality` | `-react-native-quality` |
-| Ops — CI/CD, observability | | `-java-ops` | `-python-ops` | `-react-native-ops` |
-| Scaffold | | `-java-scaffold` | | |
-| Task agents | `update-context` (in `-docs`) | `-java-agents` | `-python-agents` | `-react-native-agents` |
+| Plugin | Skills | Also contains |
+| --- | --- | --- |
+| `ai-toolkit-java` | `java-develop` (design, build and test), `java-review`, `java-operate` | task agents, routing hook |
+| `ai-toolkit-python` (experimental) | `python-develop`, `python-operate` | task agents, routing hook |
+| `ai-toolkit-react-native` (experimental) | `react-native-develop`, `react-native-operate` | task agents, routing hook |
+| `ai-toolkit-general` | `completion-gate`, `delivery-workflow`, `project-docs` | `update-context` agent, commit guard hook |
+
+Upgrading from 2.x? Old plugin and skill names no longer exist: see [`docs/MIGRATION-3.0.md`](./docs/MIGRATION-3.0.md).
+Copying skills into your own marketplace? See [`docs/IMPORTING.md`](./docs/IMPORTING.md).
 
 ## Support status and prerequisites
 
@@ -48,13 +43,13 @@ messaging (compile only), request-metrics, graceful-shutdown, component-test and
 and on 4.1.2 and passed the same 26 tests on both. A few edits are dual-compatible and already in the templates; the rest
 differ on 4.x (Jackson 3, modular starters, renamed packages and auto-configuration classes, Hibernate 7 `hibernate-processor`,
 Testcontainers 2, `TestRestTemplate` module): see
-[`spring-boot-4.md`](./plugins/ai-toolkit-java-design/skills/spring-boot-conventions/references/spring-boot-4.md). Also verified on 4.1.2: Resilience4j (needs
+[`spring-boot-4.md`](./plugins/ai-toolkit-java/skills/java-develop/references/spring-boot-conventions/spring-boot-4.md). Also verified on 4.1.2: Resilience4j (needs
 `resilience4j-spring-boot4` with an explicit version), Bucket4j local and Redis, the outbound OAuth2 client, the Kafka outbox on Flyway/Postgres and
 openapi-generator output under the full Spotless/SpotBugs/JaCoCo/PIT gates. Not verified on 4.x: RabbitMQ, springdoc, ShedLock, `@RetryableTopic` retry/DLT
 against a broker, the JPA metamodel generation, field encryption on Hibernate 7, the Jackson 3 masking serializer, and Helm/Docker on a Boot 4 service. **Open-source support for 3.5 ended on 2026-06-30**
 ([support window](https://spring.io/projects/spring-boot#support)): new 3.5 patches need commercial support, so plan the
 Boot 4 move; `create-repo` says so when it asks for the Boot version.
-Every skill carries a `last_reviewed` date and is re-reviewed on a fixed cadence — see
+Every topic carries a `last_reviewed` date and is re-reviewed on a fixed cadence — see
 [`docs/AUTHORING.md` §9](./docs/AUTHORING.md#9-freshness-policy).
 
 ## Defaults you can override
@@ -65,7 +60,7 @@ firm rules so that an agent produces one consistent style instead of a mix. When
 convention, state it in the project's `CLAUDE.md` (or `context/code-standards.md`): project instructions take
 precedence over a skill, and the agents follow the project's existing style when it conflicts with a skill's default.
 
-All plugin names are prefixed `ai-toolkit`. How the axes and the per-language skill contract work:
+All plugin names are prefixed `ai-toolkit`. What every language must provide:
 [`docs/LANGUAGE_CONTRACT.md`](./docs/LANGUAGE_CONTRACT.md). Other agents (Cursor, Copilot, …) can read the `SKILL.md` files directly.
 
 **Never commits on its own** (by instruction, backed by a best-effort hook): agents leave changes in the working tree until you ask, and finish with the
@@ -78,8 +73,8 @@ Prefer Copilot? Symlink the repo (`ln -sfn /path/to/ai-toolkit ~/.ai-toolkit`), 
 JetBrains → Settings → Tools → GitHub Copilot → Custom Instructions, and load skills on demand:
 
 ```
-#file ~/.ai-toolkit/plugins/ai-toolkit-java-build/skills/exception-handling/SKILL.md
-Apply this skill to the current file.
+#file ~/.ai-toolkit/plugins/ai-toolkit-java/skills/java-develop/references/exception-handling.md
+Apply this standard to the current file.
 ```
 
 Full guide: [`setup/jetbrains/README.md`](./setup/jetbrains/README.md) · ready-to-paste patterns:
@@ -89,7 +84,7 @@ Full guide: [`setup/jetbrains/README.md`](./setup/jetbrains/README.md) · ready-
 
 ```
 .claude-plugin/marketplace.json
-plugins/ai-toolkit-<phase | lang-phase>/{.claude-plugin/plugin.json, skills/, agents/, hooks/}
+plugins/ai-toolkit-<general | lang>/{.claude-plugin/, .github/plugin/, skills/, agents/, hooks/}
 docs/    indexes, BACKEND_GUILD (non-negotiables), guides
 evals/   claude plugin eval suites per plugin (tools/run-evals.sh)
 tools/   validate-skills.sh, build-indexes.py, check-links.py, test-hooks.sh, check-repo-hygiene.sh, check-versions.sh
@@ -101,7 +96,7 @@ setup/   client setup notes
 - Find a skill for your task: [`docs/INDEX_BY_USE_CASE.md`](./docs/INDEX_BY_USE_CASE.md)
 - Mandatory rules (Java / Spring Boot): [`docs/BACKEND_GUILD.md`](./docs/BACKEND_GUILD.md)
 - Full guide: [`docs/HOW-TO.md`](./docs/HOW-TO.md)
-- Bootstrap a project's docs: copy the [context templates](./plugins/ai-toolkit-docs/skills/context-maintenance/templates/context)
+- Bootstrap a project's docs: copy the [context templates](./plugins/ai-toolkit-general/skills/project-docs/assets/context-maintenance/context)
 
 ## Contributing
 

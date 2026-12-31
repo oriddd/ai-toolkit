@@ -9,17 +9,17 @@ building.
 
 | Agent | Use when… |
 | --- | --- |
-| [`test-writer.md`](../../plugins/ai-toolkit-java-agents/agents/test-writer.md) | Worker: unit, component and integration (`*IT`) tests for existing classes — run in parallel by the other agents |
-| [`scaffold-repo.md`](../../plugins/ai-toolkit-java-agents/agents/scaffold-repo.md) | Creating a brand-new Spring Boot service repository from scratch |
-| [`new-endpoint.md`](../../plugins/ai-toolkit-java-agents/agents/new-endpoint.md) | Adding a REST endpoint to an existing service |
-| [`new-feature.md`](../../plugins/ai-toolkit-java-agents/agents/new-feature.md) | Implementing a multi-layer feature end-to-end |
-| [`new-kafka-consumer.md`](../../plugins/ai-toolkit-java-agents/agents/new-kafka-consumer.md) | Adding a Kafka consumer with idempotency, DLQ, and observability |
-| [`new-microservice-client.md`](../../plugins/ai-toolkit-java-agents/agents/new-microservice-client.md) | Integrating a new downstream microservice or external API |
-| [`new-validation.md`](../../plugins/ai-toolkit-java-agents/agents/new-validation.md) | Adding a new input-validation rule (Jakarta or Spring Validator) |
-| [`new-metric.md`](../../plugins/ai-toolkit-java-agents/agents/new-metric.md) | Adding a domain request metric for an endpoint |
-| [`code-review.md`](../../plugins/ai-toolkit-java-agents/agents/code-review.md) | Pre-PR quality review against all non-negotiables |
-| [`refactor.md`](../../plugins/ai-toolkit-java-agents/agents/refactor.md) | Migrating legacy code to canonical catalogue patterns |
-| [`update-context.md`](../../plugins/ai-toolkit-docs/agents/update-context.md) | Updating architecture docs, CHANGELOG, progress tracker, or any `context/` file |
+| [`test-writer.md`](../../plugins/ai-toolkit-java/agents/test-writer.md) | Worker: unit, component and integration (`*IT`) tests for existing classes — run in parallel by the other agents |
+| [`scaffold-repo.md`](../../plugins/ai-toolkit-java/agents/scaffold-repo.md) | Creating a brand-new Spring Boot service repository from scratch |
+| [`new-endpoint.md`](../../plugins/ai-toolkit-java/agents/new-endpoint.md) | Adding a REST endpoint to an existing service |
+| [`new-feature.md`](../../plugins/ai-toolkit-java/agents/new-feature.md) | Implementing a multi-layer feature end-to-end |
+| [`new-kafka-consumer.md`](../../plugins/ai-toolkit-java/agents/new-kafka-consumer.md) | Adding a Kafka consumer with idempotency, DLQ, and observability |
+| [`new-microservice-client.md`](../../plugins/ai-toolkit-java/agents/new-microservice-client.md) | Integrating a new downstream microservice or external API |
+| [`new-validation.md`](../../plugins/ai-toolkit-java/agents/new-validation.md) | Adding a new input-validation rule (Jakarta or Spring Validator) |
+| [`new-metric.md`](../../plugins/ai-toolkit-java/agents/new-metric.md) | Adding a domain request metric for an endpoint |
+| [`code-review.md`](../../plugins/ai-toolkit-java/agents/code-review.md) | Pre-PR quality review against all non-negotiables |
+| [`refactor.md`](../../plugins/ai-toolkit-java/agents/refactor.md) | Migrating legacy code to canonical catalogue patterns |
+| [`update-context.md`](../../plugins/ai-toolkit-general/agents/update-context.md) | Updating architecture docs, CHANGELOG, progress tracker, or any `context/` file |
 
 **Also here:** [`AGENT_PROMPT.md`](./AGENT_PROMPT.md) (the general operating manual)
 and [`CHEATSHEET.md`](./CHEATSHEET.md) (using & authoring agents).
@@ -36,19 +36,19 @@ can start subagents too. Without it, or pasted into another tool, the same steps
 ask (CLARIFY / confirm steps, HITL skills) as the main-session agent:
 
 ```bash
-claude --agent ai-toolkit-java-agents:new-endpoint
+claude --agent ai-toolkit-java:new-endpoint
 ```
 
 Invoked as a subagent, an orchestrator with open questions writes nothing and returns `NEEDS INPUT:` with its
 questions and proposed defaults; the caller asks the developer and invokes it again with the answers.
-`scaffold-repo` is HITL throughout — run it only with `claude --agent ai-toolkit-java-agents:scaffold-repo`.
+`scaffold-repo` is HITL throughout — run it only with `claude --agent ai-toolkit-java:scaffold-repo`.
 
 ## Other languages
 
 | Plugin | Agents |
 | --- | --- |
-| `ai-toolkit-python-agents` | `python-new-endpoint`, `python-new-feature`, `python-refactor`, `python-code-review`, `python-test-writer` |
-| `ai-toolkit-react-native-agents` | `react-native-new-screen`, `react-native-new-feature`, `react-native-refactor`, `react-native-code-review`, `react-native-test-writer` |
-| `ai-toolkit-docs` | `update-context` (any language) |
+| `ai-toolkit-python` | `python-new-endpoint`, `python-new-feature`, `python-refactor`, `python-code-review`, `python-test-writer` |
+| `ai-toolkit-react-native` | `react-native-new-screen`, `react-native-new-feature`, `react-native-refactor`, `react-native-code-review`, `react-native-test-writer` |
+| `ai-toolkit-general` | `update-context` (any language) |
 
-Invoke the same way, e.g. `claude --agent ai-toolkit-python-agents:python-new-endpoint`. Code-writing agents never commit and finish with the `completion-gate` evidence table.
+Invoke the same way, e.g. `claude --agent ai-toolkit-python:python-new-endpoint`. Code-writing agents never commit and finish with the `completion-gate` evidence table.

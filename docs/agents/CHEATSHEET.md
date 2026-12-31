@@ -7,15 +7,14 @@ compose skills for a single job. (Sits next to the agents it serves.)
 
 ## Using an agent
 
-Install `ai-toolkit-java-agents` together with the skill plugins it composes — the Java skill plugins,
-`ai-toolkit-quality` (completion gate, code hygiene), `ai-toolkit-workflow` (commit policy, delegation) and
-`ai-toolkit-docs` (`update-context`). Install them explicitly; do not rely on them arriving as dependencies.
+Install `ai-toolkit-java`: it contains the agents and the skills they use, and installs `ai-toolkit-general` (completion gate,
+commit policy, `update-context`).
 
 Agents that ask the developer questions (CLARIFY / confirm steps, HITL skills) work best as the
 **main-session agent**, because a subagent cannot ask anything:
 
 ```bash
-claude --agent ai-toolkit-java-agents:new-endpoint
+claude --agent ai-toolkit-java:new-endpoint
 ```
 
 Each agent is also available as a Claude Code subagent — name it in your request. As a subagent it returns
@@ -26,14 +25,14 @@ Use the new-endpoint agent to add a PATCH /orders/{id}/status endpoint.
 ```
 
 For other tools (Cursor, Copilot, …) paste `docs/agents/AGENT_PROMPT.md` plus
-the agent file from `plugins/ai-toolkit-java-agents/agents/` into the system prompt.
+the agent file from `plugins/ai-toolkit-java/agents/` into the system prompt.
 
 ### GitHub Copilot / other tools (`#file`)
 
 An agent is a ready-made system prompt. Load it, then state your task:
 
 ```
-#file ~/.ai-toolkit/plugins/ai-toolkit-java-agents/agents/new-endpoint.md
+#file ~/.ai-toolkit/plugins/ai-toolkit-java/agents/new-endpoint.md
 Add a PATCH /orders/{id}/status endpoint.
 ```
 
@@ -41,11 +40,11 @@ For a full autonomous run, pair the general operating manual with a topic agent:
 
 ```
 #file ~/.ai-toolkit/docs/agents/AGENT_PROMPT.md
-#file ~/.ai-toolkit/plugins/ai-toolkit-java-agents/agents/scaffold-repo.md
+#file ~/.ai-toolkit/plugins/ai-toolkit-java/agents/scaffold-repo.md
 Create a new Spring Boot service for managing orders.
 ```
 
-## The Java agents (10, plus `update-context` from `ai-toolkit-docs`)
+## The Java agents (10, plus `update-context` from `ai-toolkit-general`)
 
 | Agent | Use when… |
 | --- | --- |
@@ -59,9 +58,9 @@ Create a new Spring Boot service for managing orders.
 | `code-review` | Pre-PR quality review against the non-negotiables |
 | `refactor` | Migrating legacy code to canonical patterns |
 | `test-writer` | Writing tests for classes that already exist (the worker the other agents delegate to) |
-| `update-context` (`ai-toolkit-docs`) | Updating docs / CHANGELOG after a change |
+| `update-context` (`ai-toolkit-general`) | Updating docs / CHANGELOG after a change |
 
-Other plugins: `ai-toolkit-python-agents` (5) and `ai-toolkit-react-native-agents` (5) — see [`README.md`](./README.md).
+Other plugins: `ai-toolkit-python` (5) and `ai-toolkit-react-native` (5) — see [`README.md`](./README.md).
 
 ---
 
@@ -111,15 +110,15 @@ A subagent cannot ask the developer: with open questions, write no files and ret
 `NEEDS INPUT:` with the questions and proposed defaults.
 
 ## Delegation (use subagents when you can)
-Follow `ai-toolkit-workflow:parallel-delegation`; fan out only independent work, once the code it
+Follow `ai-toolkit-general:delivery-workflow` → `references/parallel-delegation.md`; fan out only independent work, once the code it
 depends on exists. Briefs say: no builds or tests, never stage, commit, push or stash.
 
 ## Commit policy and completion gate
-Never commit, push, stash or tag. Run `ai-toolkit-quality:completion-gate` and return its evidence table.
+Never commit, push, stash or tag. Run `ai-toolkit-general:completion-gate` and return its evidence table.
 
 ## Checklist before returning
 - [ ] …
-- [ ] `ai-toolkit-quality:completion-gate` evidence table produced; nothing committed.
+- [ ] `ai-toolkit-general:completion-gate` evidence table produced; nothing committed.
 ```
 
 ## Relationship to the general prompt

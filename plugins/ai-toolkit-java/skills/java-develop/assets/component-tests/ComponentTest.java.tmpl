@@ -1,0 +1,67 @@
+package {{basePackage}}.component;
+
+// FILL IN before compiling: every /* … */ below is a placeholder for your use case
+// (the deterministic-mock triggers, the expected values and the method parameters).
+// The file does not compile until each one is replaced.
+
+import {{basePackage}}.testconfig.ComponentTestConfiguration;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.*;
+import org.springframework.test.context.ActiveProfiles;
+
+import java.text.MessageFormat;
+import java.util.stream.Stream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(ComponentTestConfiguration.class)
+@ActiveProfiles("component-test")
+class {{UseCase}}ComponentTest {
+
+    @LocalServerPort private int port;
+    @Autowired      private TestRestTemplate restTemplate;
+
+    private static final String URL_TEMPLATE = "http://localhost:{0}{{contextPath}}{{endpointTemplate}}";
+
+    // ─── happy path ──────────────────────────────────────────────
+    static Stream<Arguments> success() {
+        return Stream.of(
+                Arguments.of(/* FILL IN: deterministic-mock-trigger */, /* FILL IN: expected fields */)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("success")
+    void {{useCase}}_validRequest_returns2xx(/* FILL IN: params */) {
+        final String url = MessageFormat.format(URL_TEMPLATE, String.valueOf(port) /* + path params */);
+        final ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.GET, HttpEntity.EMPTY, String.class);
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).isNotBlank();   // then assert the fields with JsonPath (references/component-tests/response-assertions.md)
+    }
+
+    // ─── failure matrix ──────────────────────────────────────────
+    static Stream<Arguments> failures() {
+        return Stream.of(
+                Arguments.of(/* FILL IN: trigger */, HttpStatus.BAD_REQUEST),
+                Arguments.of(/* FILL IN: trigger */, HttpStatus.FORBIDDEN),
+                Arguments.of(/* FILL IN: trigger */, HttpStatus.NOT_FOUND),
+                Arguments.of(/* FILL IN: trigger */, HttpStatus.INTERNAL_SERVER_ERROR)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("failures")
+    void {{useCase}}_failureTrigger_returnsMappedErrorStatus(final String trigger, final HttpStatus expected) {
+        final String url = MessageFormat.format(URL_TEMPLATE, String.valueOf(port) /* + trigger */);
+        final ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.GET, HttpEntity.EMPTY, String.class);
+        assertThat(response.getStatusCode()).isEqualTo(expected);
+    }
+}

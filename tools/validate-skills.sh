@@ -65,52 +65,63 @@ for path in all_skills:
         err(f"{rel}: description must say WHEN to use the skill (`Use when …` / `Apply when …`) so agents route to it")
     if name != folder:
         err(f"{rel}: frontmatter name `{name}` does not match folder `{folder}`")
-    templates_dir = os.path.join(os.path.dirname(path), "templates")
-    skill_meta[folder] = {
-        "name": name,
-        "has_templates": os.path.isdir(templates_dir),
-        "templates_dir": templates_dir,
-        "path": rel, "text": txt,
-    }
+    skill_meta[folder] = {"name": name, "path": rel, "text": txt}
 
-# 3. Template references resolve
-for folder, meta in skill_meta.items():
-    if not meta["has_templates"]:
-        if re.search(r"\]\(\./templates/", meta["text"]):
-            err(f"{meta['path']}: links to `./templates/…` but the directory does not exist")
-        continue
-    if not os.listdir(meta["templates_dir"]):
-        warn(f"{meta['path']}: `templates/` directory exists but is empty")
-    for ref in set(re.findall(r"\]\(\./templates/([A-Za-z0-9._/-]+)\)", meta["text"])):
-        full = os.path.join(meta["templates_dir"], ref)
-        if not os.path.exists(full):
-            err(f"{meta['path']}: links to `./templates/{ref}` but the file is missing")
+# 3. Catalogue: every topic has its file, every file under references/ and assets/ belongs to a topic
+import importlib.util
+_spec = importlib.util.spec_from_file_location("build_indexes", os.path.join(root, "tools", "build-indexes.py"))
+_bi = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_bi)
+topics = {t["_folder"]: t for t in _bi.collect()}
+for name, t in topics.items():
+    if not os.path.exists(t["_path"]):
+        err(f"tools/catalogue.json: topic `{name}` has no file {os.path.relpath(t['_path'], root)}")
+for path in all_skills:
+    sdir, skill = os.path.dirname(path), os.path.basename(os.path.dirname(path))
+    own = {n for n, t in topics.items() if t["skill"] == skill}
+    if not own:
+        err(f"{os.path.relpath(path, root)}: skill has no topics in tools/catalogue.json")
+    core_refs = {n + ".md" for n in own if not topics[n]["core"]}
+    for ref in sorted(glob.glob(os.path.join(sdir, "references", "*"))):
+        base = os.path.basename(ref)
+        if os.path.isdir(ref):
+            if base not in own: err(f"{os.path.relpath(ref, root)}: no topic of that name in this skill")
+        elif base not in core_refs and f"references/{base})" not in read(path):
+            err(f"{os.path.relpath(ref, root)}: not a catalogue topic and not linked from SKILL.md")
+    for sub in sorted(glob.glob(os.path.join(sdir, "references", "*", "*.md"))):
+        topic = os.path.basename(os.path.dirname(sub))
+        if topic in own and f"{topic}/{os.path.basename(sub)}" not in read(topics[topic]["_path"]):
+            err(f"{os.path.relpath(sub, root)}: not linked from references/{topic}.md")
+    for asset in sorted(glob.glob(os.path.join(sdir, "assets", "*"))):
+        if os.path.basename(asset) not in own:
+            err(f"{os.path.relpath(asset, root)}: no topic of that name in this skill")
+        elif not any(os.scandir(asset)):
+            warn(f"{os.path.relpath(asset, root)}: directory exists but is empty")
 
-# 4. Every skill indexed in README.md and in REGISTRY.md
+# 4. Every skill and topic indexed in README.md and in REGISTRY.md
 index_readme = os.path.join(root, "docs", "README.md")
 if not os.path.exists(index_readme):
     err("README.md (skills index) is missing")
 else:
     body = read(index_readme)
-    for folder in skill_meta:
+    for folder in list(skill_meta) + [n for n, t in topics.items() if not t["core"]]:
         if folder not in body:
             err(f"README.md: missing entry for skill `{folder}`")
 
 registry = os.path.join(root, "docs", "REGISTRY.md")
 if os.path.exists(registry):
     reg_body = read(registry)
-    for folder in skill_meta:
+    for folder in list(skill_meta) + list(topics):
         if folder not in reg_body:
             err(f"REGISTRY.md: missing entry for skill `{folder}`")
 else:
     warn("REGISTRY.md is missing (see AUTHORING.md)")
 
-# 5. Forbidden placeholder syntaxes in templates/ files
+# 5. Forbidden placeholder syntaxes in assets/ files
 FORBIDDEN = [
     (r"<basePackage(?:Path)?>",    "use {{basePackagePath}} / {{basePackage}} instead of <…>"),
     (r"__basePackage(?:Path)?__",  "use {{basePackagePath}} / {{basePackage}} instead of __…__"),
 ]
-for tpl_path in glob.glob(os.path.join(root, "plugins", "*", "skills", "*", "templates", "**", "*"), recursive=True):
+for tpl_path in glob.glob(os.path.join(root, "plugins", "*", "skills", "*", "assets", "**", "*"), recursive=True):
     if not os.path.isfile(tpl_path):
         continue
     try:
@@ -177,28 +188,41 @@ else:
     for d in sorted(on_disk - {os.path.basename(x) for x in listed.values()}):
         err(f"plugins/{d}: not listed in marketplace.json")
 
-    # Language contract: every complete/experimental language provides the required concerns
-    REQUIRED = {"design": ["code-structure"], "build": ["input-validation"], "quality": ["unit-tests", "static-analysis"], "ops": ["ci"]}
-    langs = {}
-    for pname in listed:
-        mm = re.match(r"ai-toolkit-(.+)-(design|build|quality|ops)$", pname)
-        if mm: langs.setdefault(mm.group(1), {})[mm.group(2)] = pname
-    for lang, phases in sorted(langs.items()):
+    # Copilot manifests mirror the Claude Code ones (docs/AUTHORING.md §1)
+    cp_path = os.path.join(root, ".github", "plugin", "marketplace.json")
+    cp = json.loads(read(cp_path)) if os.path.exists(cp_path) else {}
+    if not cp: err(".github/plugin/marketplace.json is missing")
+    if {(p["name"], p["name"], p["description"]) for p in mp["plugins"]} != {(p["name"], p["source"], p["description"]) for p in cp.get("plugins", [])}:
+        err(".github/plugin/marketplace.json: plugins differ from .claude-plugin/marketplace.json")
+    if cp.get("metadata", {}).get("version") != mp.get("metadata", {}).get("version"):
+        err(".github/plugin/marketplace.json: metadata.version differs from .claude-plugin/marketplace.json")
+    for pname, pdir in listed.items():
+        a, b = os.path.join(pdir, ".claude-plugin", "plugin.json"), os.path.join(pdir, ".github", "plugin", "plugin.json")
+        if not os.path.exists(b):
+            err(f"{pname}: missing .github/plugin/plugin.json"); continue
+        a, b = json.loads(read(a)), json.loads(read(b))
+        for key in ("name", "description", "version"):
+            if a.get(key) != b.get(key): err(f"{pname}: `{key}` differs between .claude-plugin/plugin.json and .github/plugin/plugin.json")
+        want = sorted("./skills/" + os.path.basename(os.path.dirname(s)) for s in glob.glob(os.path.join(pdir, "skills", "*", "SKILL.md")))
+        if sorted(b.get("skills", [])) != want:
+            err(f"{pname}: .github/plugin/plugin.json `skills` must list {want}")
+
+    # Language contract: every language provides the required topics, a develop and an operate skill, and a routing hook
+    REQUIRED = ("code-structure", "input-validation", "unit-tests", "static-analysis", "ci")
+    for lang in ("java", "python", "react-native"):
+        pname = f"ai-toolkit-{lang}"
+        if pname not in listed: err(f"language `{lang}`: missing plugin {pname}"); continue
         slug = "" if lang == "java" else lang + "-"
-        for phase, needs in REQUIRED.items():
-            if phase not in phases:
-                err(f"language `{lang}`: missing plugin ai-toolkit-{lang}-{phase}"); continue
-            have = {os.path.basename(os.path.dirname(x)) for x in glob.glob(os.path.join(listed[phases[phase]], "skills", "*", "SKILL.md"))}
-            for need in needs:
-                if slug + need not in have:
-                    err(f"language `{lang}`: {phases[phase]} must provide `{slug}{need}` (docs/LANGUAGE_CONTRACT.md)")
-        if "build" in phases:
-            have = {os.path.basename(os.path.dirname(x)) for x in glob.glob(os.path.join(listed[phases["build"]], "skills", "*", "SKILL.md"))}
-            if not ({slug + "error-handling", slug + "exception-handling"} & have):
-                err(f"language `{lang}`: build plugin must provide `{slug}error-handling` (or `exception-handling` for Java)")
-        hook = os.path.join(listed.get(phases.get("design", ""), root), "hooks", "detect-and-route.sh")
-        if "design" in phases and not os.access(hook, os.X_OK):
-            err(f"language `{lang}`: design plugin needs an executable hooks/detect-and-route.sh")
+        have = {n for n, t in topics.items() if t["_plugin"] == pname}
+        for need in REQUIRED:
+            if slug + need not in have:
+                err(f"language `{lang}`: must provide topic `{slug}{need}` (docs/LANGUAGE_CONTRACT.md)")
+        if not ({slug + "error-handling", slug + "exception-handling"} & have):
+            err(f"language `{lang}`: must provide topic `{slug}error-handling` (or `exception-handling` for Java)")
+        for sk in (f"{lang}-develop", f"{lang}-operate"):
+            if sk not in skill_meta: err(f"language `{lang}`: missing skill `{sk}`")
+        if not os.access(os.path.join(listed[pname], "hooks", "detect-and-route.sh"), os.X_OK):
+            err(f"language `{lang}`: plugin needs an executable hooks/detect-and-route.sh")
     seen = {}
     for path in all_skills:
         pname = path.split(os.sep)[-4]; skill = path.split(os.sep)[-2]
@@ -224,22 +248,29 @@ else:
         return acc
     for p in pdeps:
         if p in _closure(p): err(f"{p}: plugin dependencies form a cycle")
-    for path in all_skills:
-        pname = path.split(os.sep)[-4]
-        dm = re.search(r"^depends_on:\s*\[(.*?)\]", read(path), re.M)
-        for dep in [x.strip() for x in (dm.group(1).split(",") if dm else []) if x.strip()]:
-            owner = seen.get(dep)
-            if owner and owner != pname and owner not in _closure(pname):
-                err(f"{os.path.relpath(path, root)}: depends_on `{dep}` lives in {owner}, which {pname} does not depend on (add it to plugin.json dependencies)")
-    # Qualified references (`ai-toolkit-x:skill`) in a plugin's docs and hooks must point at a plugin it depends on.
-    # The agents and docs plugins are optional by design and exempt.
-    _qref = re.compile(r"`(ai-toolkit-[a-z-]+):[a-z0-9-]+`")
-    for pname, pdir in listed.items():
-        reach = _closure(pname)
-        for f in glob.glob(os.path.join(pdir, "**", "*.md"), recursive=True) + glob.glob(os.path.join(pdir, "**", "*.sh"), recursive=True):
-            for target in sorted(set(_qref.findall(read(f)))):
-                if target != pname and target in listed and target not in reach and not target.endswith("-agents") and target != "ai-toolkit-docs":
-                    err(f"{os.path.relpath(f, root)}: cites a skill in {target}, which {pname} does not depend on (add it to plugin.json dependencies)")
+    for name, t in topics.items():
+        for dep in t["depends_on"]:
+            if dep not in topics:
+                err(f"tools/catalogue.json: `{name}` depends_on unknown topic `{dep}`")
+            elif topics[dep]["_plugin"] != t["_plugin"] and topics[dep]["_plugin"] not in _closure(t["_plugin"]):
+                err(f"tools/catalogue.json: `{name}` depends_on `{dep}` in {topics[dep]['_plugin']}, which {t['_plugin']} does not depend on (add it to plugin.json dependencies)")
+    # Qualified references (`ai-toolkit-x:skill`) must name a shipped skill or agent, and a `references/…` file that exists.
+    # A skill reference must stay within the plugin's dependencies; agents are optional and exempt.
+    _qref = re.compile(r"`(ai-toolkit-[a-z-]+):([a-z0-9-]+)`(?: → `(references/[a-z0-9/.-]+)`)?")
+    _agents_by_plugin = {(a.split(os.sep)[-3], os.path.basename(a)[:-3]) for a in glob.glob(os.path.join(root, "plugins", "*", "agents", "*.md"))}
+    for f in (glob.glob(os.path.join(root, "plugins", "**", "*.md"), recursive=True) + glob.glob(os.path.join(root, "plugins", "**", "*.sh"), recursive=True)
+              + [p for p in glob.glob(os.path.join(root, "docs", "**", "*.md"), recursive=True) if not p.endswith(("CHANGELOG.md", "MIGRATION-3.0.md"))] + [os.path.join(root, "README.md")]):
+        rel = os.path.relpath(f, root)
+        pname = rel.split(os.sep)[1] if rel.startswith("plugins" + os.sep) else None
+        for target, item, ref in sorted(set(_qref.findall(read(f)))):
+            if (target, item) in _agents_by_plugin:
+                continue
+            if seen.get(item) != target:
+                err(f"{rel}: `{target}:{item}` is not a shipped skill or agent"); continue
+            if ref and not os.path.exists(os.path.join(root, "plugins", target, "skills", item, ref)):
+                err(f"{rel}: `{target}:{item}` has no {ref}")
+            if pname and target != pname and target not in _closure(pname):
+                err(f"{rel}: cites a skill in {target}, which {pname} does not depend on (add it to plugin.json dependencies)")
     agent_names = {os.path.basename(a)[:-3] for a in glob.glob(os.path.join(root, "plugins", "*", "agents", "*.md"))}
     for agent in glob.glob(os.path.join(root, "plugins", "*", "agents", "*.md")):
         rel = os.path.relpath(agent, root)
@@ -252,7 +283,7 @@ else:
         for sub in re.findall(r"`((?:[a-z-]+-)?(?:test-writer|code-review)|update-context)`", body):
             if sub not in agent_names: err(f"{rel}: delegates to unknown agent `{sub}`")
         for sk in re.findall(r"`(parallel-delegation)`", body):
-            if sk not in seen: err(f"{rel}: references unknown skill `{sk}`")
+            if sk not in topics: err(f"{rel}: references unknown topic `{sk}`")
     for agent in glob.glob(os.path.join(root, "plugins", "*", "agents", "*.md")):
         fm = FM_RE.match(read(agent))
         rel = os.path.relpath(agent, root)
@@ -289,7 +320,7 @@ for md in glob.glob(os.path.join(root, "plugins", "**", "*.md"), recursive=True)
             if not resolved.startswith(plugin_dir + os.sep):
                 err(f"{os.path.relpath(md, root)}:{n}: relative link `{target}` leaves its plugin — plugins install separately; reference by name")
 
-known_names = set(seen) | {os.path.basename(a)[:-3] for a in agents_all}
+known_names = set(seen) | set(topics) | {os.path.basename(a)[:-3] for a in agents_all}
 for hooks_dir in glob.glob(os.path.join(root, "plugins", "*", "hooks")):
     rel = os.path.relpath(hooks_dir, root)
     for script in glob.glob(os.path.join(hooks_dir, "*.sh")) + glob.glob(os.path.join(hooks_dir, "*.py")):
@@ -314,27 +345,22 @@ for hooks_dir in glob.glob(os.path.join(root, "plugins", "*", "hooks")):
         text = read(routing)
         if len(text.split()) > 400:
             err(f"{os.path.relpath(routing, root)}: routing table is {len(text.split())} words (limit 400) — it is injected every session")
-        phase_letter = {"d": "design", "b": "build", "q": "quality", "o": "ops"}
         for line in text.split("\n"):
-            if line.startswith("|") and not line.startswith("| ---") and not line.startswith("| Task") and not line.startswith("| Situation"):
-                last = line.strip().strip("|").split("|")[-1]
-                for pref, tok, qual in re.findall(r"`(?:(ai-toolkit-[a-z-]+):)?([a-z0-9-]+)`(?: \(([a-z0-9-]+)\))?", last):
-                    if tok not in known_names:
-                        err(f"{os.path.relpath(routing, root)}: routes to unknown skill `{tok}`")
-                    elif pref and tok in seen and seen[tok] != pref:
-                        err(f"{os.path.relpath(routing, root)}: `{pref}:{tok}` — `{tok}` lives in {seen[tok]}")
-                    elif tok in seen and qual:
-                        want = qual if qual.startswith("ai-toolkit-") else None
-                        if qual in phase_letter:
-                            lang_plugin = os.path.basename(os.path.dirname(hooks_dir))  # e.g. ai-toolkit-java-design
-                            want = lang_plugin.rsplit("-", 1)[0] + "-" + phase_letter[qual]
-                        if want and seen[tok] != want:
-                            err(f"{os.path.relpath(routing, root)}: `{tok}` is routed as ({qual}) but lives in {seen[tok]}")
+            if line.startswith(("| Task", "| Situation", "| ---")) or not line.startswith(("|", "**`ai-toolkit-")):
+                continue
+            last = line.strip().strip("|").split("|")[-1]
+            for pref, tok in re.findall(r"`(?:(ai-toolkit-[a-z-]+):)?([a-z][a-z0-9-]*)`", last):
+                if tok not in known_names:
+                    err(f"{os.path.relpath(routing, root)}: routes to unknown skill or topic `{tok}`")
+                elif pref and seen.get(tok) != pref:
+                    err(f"{os.path.relpath(routing, root)}: `{pref}:{tok}` — `{tok}` lives in {seen.get(tok)}")
+routed = "\n".join(read(p) for p in glob.glob(os.path.join(root, "plugins", "*", "hooks", "routing.md")))
+for name in sorted(topics):
+    if not topics[name]["core"] and f"`{name}`" not in routed:
+        err(f"topic `{name}` is in no routing table (plugins/*/hooks/routing.md)")
 
 # 6d. Catalogue quality: depends_on, tiers, description size/markers, reachability, agent coverage, contract details
-import importlib.util
-_spec = importlib.util.spec_from_file_location("build_indexes", os.path.join(root, "tools", "build-indexes.py"))
-_bi = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_bi)
+topic_fm = {n: (t["_path"], t) for n, t in topics.items()}
 skill_fm = {}
 for path in all_skills:
     skill_fm[path.split(os.sep)[-2]] = (path, _bi.parse_fm(read(path)))
@@ -349,32 +375,40 @@ BUILTIN_NAMES = {"init", "review", "security-review", "simplify", "loop", "sched
 BUILTIN_OVERLAP_OK = {"permissions"}
 VALID_TIERS = {"must", "should", "may", "foundational"}
 LANG_MARKER = {"python": ("python",), "react-native": ("react native",), "java": ("java", "spring", "maven")}
+for name, t in topics.items():
+    if t.get("tier") not in VALID_TIERS:
+        err(f"tools/catalogue.json: `{name}` tier `{t.get('tier')}` must be one of {sorted(VALID_TIERS)}")
+    if not t["when"].strip() or not t["summary"].strip():
+        err(f"tools/catalogue.json: `{name}` needs a `summary` and a `when`")
+    if not t["core"] and read(t["_path"]).startswith("---\n"):
+        err(f"{os.path.relpath(t['_path'], root)}: topic files have no frontmatter — its metadata lives in tools/catalogue.json")
+    if re.match(r"ai-toolkit-(python|react-native)", t["_plugin"]) and "> ⚠️ **Experimental.**" not in read(t["_path"])[:2000]:
+        err(f"{os.path.relpath(t['_path'], root)}: experimental language topic needs the Experimental banner at the top (docs/AUTHORING.md §7)")
+MAX_DESCRIPTION = 600
 for name, (path, fm) in sorted(skill_fm.items()):
     rel = os.path.relpath(path, root)
     pdir = path.split(os.sep)[-4]
-    if fm.get("tier") not in VALID_TIERS:
-        err(f"{rel}: tier `{fm.get('tier')}` must be one of {sorted(VALID_TIERS)}")
-    for dep in fm.get("depends_on", []) if isinstance(fm.get("depends_on", []), list) else []:
-        if dep not in skill_fm:
-            err(f"{rel}: depends_on names unknown skill `{dep}`")
+    extra = set(fm) - {"name", "description"}
+    if extra:
+        err(f"{rel}: frontmatter may only hold name and description, so the skill stays portable (found {sorted(extra)})")
     desc = fm.get("description", "")
-    if len(desc) > 300:
-        err(f"{rel}: description is {len(desc)} chars (limit 300) — the skill listing is budgeted, long descriptions get truncated")
+    if len(desc) > MAX_DESCRIPTION:
+        err(f"{rel}: description is {len(desc)} chars (limit {MAX_DESCRIPTION}) — the skill listing is budgeted, long descriptions get truncated")
     if name.lower() in BUILTIN_NAMES and name not in BUILTIN_OVERLAP_OK:
         err(f"{rel}: skill name `{name}` collides with a Claude Code built-in")
     for lang, markers in LANG_MARKER.items():
-        in_lang_plugin = ("-" + lang + "-") in pdir
+        in_lang_plugin = pdir == "ai-toolkit-" + lang
         if in_lang_plugin and not any(m in desc.lower() for m in markers):
             err(f"{rel}: description of a {lang} skill must name its language ({'/'.join(markers)}) so it does not mis-route in other stacks")
     if re.match(r"ai-toolkit-(python|react-native)", pdir) and "> ⚠️ **Experimental.**" not in read(path)[:2000]:
         err(f"{rel}: experimental language skill needs the Experimental banner after the frontmatter (docs/AUTHORING.md §7)")
 
-# freshness: every skill is re-reviewed within the window (docs/AUTHORING.md §9)
+# freshness: every topic is re-reviewed within the window (docs/AUTHORING.md §9)
 import datetime
 FRESH_MAX_DAYS = int(os.environ.get("FRESHNESS_MAX_DAYS", "180"))
 FRESH_WARN_DAYS = FRESH_MAX_DAYS - 30
 today = datetime.date.today()
-for name, (path, fm) in sorted(skill_fm.items()):
+for name, (path, fm) in sorted(topic_fm.items()):
     rel = os.path.relpath(path, root)
     try:
         reviewed = datetime.date.fromisoformat(str(fm.get("last_reviewed", "")).strip())
@@ -384,22 +418,24 @@ for name, (path, fm) in sorted(skill_fm.items()):
     if age < 0:
         err(f"{rel}: `last_reviewed` {reviewed} is in the future")
     elif age > FRESH_MAX_DAYS:
-        err(f"{rel}: last reviewed {age} days ago (limit {FRESH_MAX_DAYS}) — re-review it per docs/AUTHORING.md §9 and bump `last_reviewed`")
+        err(f"{rel}: last reviewed {age} days ago (limit {FRESH_MAX_DAYS}) — re-review it per docs/AUTHORING.md §9 and bump `last_reviewed` in tools/catalogue.json")
     elif age > FRESH_WARN_DAYS:
         warn(f"{rel}: last reviewed {age} days ago — due for review within {FRESH_MAX_DAYS - age} days")
 
-# evals: every skill has a trigger case that loads its plugin's dependency closure (docs/AUTHORING.md §10)
-for name, (path, fm) in sorted(skill_fm.items()):
-    pdir = path.split(os.sep)[-4]
+# evals: every topic has a trigger case that loads its skill, reads its file and loads the plugin's dependencies (docs/AUTHORING.md §10)
+for name, (path, fm) in sorted(topic_fm.items()):
+    pdir, skill = fm["_plugin"], fm["skill"]
     case = os.path.join(root, "evals", pdir, f"trigger-{name}")
-    prompt, grader = os.path.join(case, "prompt.md"), os.path.join(case, "graders", "skill-loaded.md")
-    if not (os.path.exists(prompt) and os.path.exists(grader)):
-        err(f"{os.path.relpath(path, root)}: no trigger eval — add evals/{pdir}/trigger-{name}/ (docs/AUTHORING.md §10)")
+    prompt = os.path.join(case, "prompt.md")
+    if not os.path.exists(prompt):
+        err(f"topic `{name}`: no trigger eval — add it to tools/eval_cases/triggers.py (docs/AUTHORING.md §10)")
         continue
     if f"plugins/{pdir}\"" not in read(prompt):
         err(f"{os.path.relpath(prompt, root)}: `plugins:` must load ../../../plugins/{pdir} and its dependencies")
-    if not re.search(r"\(" + re.escape(name) + r"\)", read(grader)):
-        err(f"{os.path.relpath(grader, root)}: grader must match skill `{name}`")
+    for grader, want in [("skill-loaded.md", f"({skill})")] + ([] if fm["core"] else [("topic-read.md", f"/{name}")]):
+        g = os.path.join(case, "graders", grader)
+        if not os.path.exists(g) or want not in read(g):
+            err(f"{os.path.relpath(g, root)}: grader is missing or does not match `{want}`")
 for agent in agents_all:
     name, pdir = os.path.basename(agent)[:-3], agent.split(os.sep)[-3]
     cases = [os.path.join(root, "evals", pdir, c, "graders") for c in (f"delegate-{name}", f"no-delegate-{name}")]
@@ -417,10 +453,10 @@ for n in {x for x in agent_names_list if agent_names_list.count(x) > 1}:
 
 # size: a skill body is loaded in full on every invocation — deep dives belong in references/ (docs/AUTHORING.md §3b)
 MAX_SKILL_BYTES = 16 * 1024
-for name, (path, fm) in sorted(skill_fm.items()):
+for path in sorted(set(all_skills) | {t["_path"] for t in topics.values()}):
     size = len(read(path).encode("utf-8"))
     if size > MAX_SKILL_BYTES:
-        err(f"{os.path.relpath(path, root)}: SKILL.md is {size} bytes (limit {MAX_SKILL_BYTES}) — move deep-dive sections to references/")
+        err(f"{os.path.relpath(path, root)}: file is {size} bytes (limit {MAX_SKILL_BYTES}) — move deep-dive sections to references/")
 
 # agents: reviewers are read-only by construction; implementers deliberately inherit all tools (they edit files and run builds)
 for name, (path, fm) in sorted(agent_fm.items()):
@@ -434,9 +470,9 @@ for name, (path, fm) in sorted(agent_fm.items()):
 
 # citations: `skill` §N must resolve to a heading in that skill's SKILL.md or references/
 _heads = {}
-for name, (path, fm) in skill_fm.items():
+for name, (path, fm) in topic_fm.items():
     hs = []
-    for f in [path] + sorted(glob.glob(os.path.join(os.path.dirname(path), "references", "*.md"))):
+    for f in [path] + sorted(glob.glob(os.path.join(os.path.dirname(path), "references", "*.md") if fm["core"] else os.path.join(path[:-3], "*.md"))):
         fence = False
         for line in read(f).split("\n"):
             if line.lstrip().startswith(("```", "~~~")):
@@ -493,21 +529,11 @@ for md in glob.glob(os.path.join(root, "plugins", "**", "*.md"), recursive=True)
         if re.match(r"#{1,4} this [A-Z]", line):
             warn(f"{os.path.relpath(md, root)}:{n}: heading looks like a rename leftover: {line.strip()[:100]}")
 
-# reachability: every skill must be routed, referenced by another skill/agent/routing table, or depended on
-corpus = {}
-for p in all_skills + agents_all + glob.glob(os.path.join(root, "plugins", "*", "hooks", "routing.md")):
-    corpus[p] = read(p)
-for name in sorted(skill_fm):
-    own = skill_fm[name][0]
-    pat = re.compile(r"`(?:ai-toolkit-[a-z-]+:)?" + re.escape(name) + r"`")
-    if not any(p != own and pat.search(t) for p, t in corpus.items()):
-        err(f"skill `{name}` is unreachable: no routing table, agent or other skill references it")
-
 # docs coverage (word-boundary, not substring): skill in docs/INDEX_BY_USE_CASE.md; every agent in docs/agents/README.md
 idx = os.path.join(root, "docs", "INDEX_BY_USE_CASE.md")
 if os.path.exists(idx):
     idx_text = read(idx)
-    for name in sorted(skill_fm):
+    for name in sorted(set(skill_fm) | {n for n, t in topics.items() if not t["core"]}):
         if not re.search(r"`" + re.escape(name) + r"`", idx_text):
             err(f"docs/INDEX_BY_USE_CASE.md: no entry for skill `{name}`")
 ag_readme = os.path.join(root, "docs", "agents", "README.md")
@@ -518,14 +544,14 @@ if os.path.exists(ag_readme):
             err(f"docs/agents/README.md: no entry for agent `{name}`")
 if os.path.exists(os.path.join(root, "docs", "README.md")):
     rd = read(os.path.join(root, "docs", "README.md"))
-    for name in sorted(skill_fm):
+    for name in sorted(set(skill_fm) | {n for n, t in topics.items() if not t["core"]}):
         if not re.search(r"`" + re.escape(name) + r"`", rd):
             err(f"docs/README.md: no entry for skill `{name}` (word-boundary check)")
 
 # language contract extras: agents plugin needs code-review + test-writer; completion-gate has a row per language
-gate = os.path.join(root, "plugins", "ai-toolkit-quality", "skills", "completion-gate", "SKILL.md")
+gate = os.path.join(root, "plugins", "ai-toolkit-general", "skills", "completion-gate", "SKILL.md")
 for lang, label in (("java", "Java"), ("python", "Python"), ("react-native", "React Native")):
-    pname = f"ai-toolkit-{lang}-agents"
+    pname = f"ai-toolkit-{lang}"
     if os.path.isdir(os.path.join(root, "plugins", pname)):
         slug = "" if lang == "java" else lang + "-"
         for need in (slug + "code-review", slug + "test-writer"):
@@ -580,14 +606,14 @@ for p in glob.glob(os.path.join(root, "plugins", "**", "*.md"), recursive=True) 
     t = read(p)
     if "tsc --noEmit &&" in t and CANON_RN not in t:
         err(f"{os.path.relpath(p, root)}: quotes a React Native verify script that differs from the canonical `{CANON_RN}`")
-for rel in ("plugins/ai-toolkit-python-ops/skills/python-ci/SKILL.md", "plugins/ai-toolkit-python-quality/skills/python-static-analysis/SKILL.md",
-            "plugins/ai-toolkit-quality/skills/completion-gate/SKILL.md"):
+for rel in ("plugins/ai-toolkit-python/skills/python-operate/references/python-ci.md", "plugins/ai-toolkit-python/skills/python-develop/references/python-static-analysis.md",
+            "plugins/ai-toolkit-general/skills/completion-gate/SKILL.md"):
     pth = os.path.join(root, rel)
     if os.path.exists(pth) and CANON_PY not in read(pth):
         err(f"{rel}: must contain the canonical Python verify sequence `{CANON_PY}`")
 
 # 7. Report
-print(f"Validated {len(all_skills)} skill(s) in this catalogue.")
+print(f"Validated {len(all_skills)} skill(s) with {len(topics)} topic(s).")
 for w in warnings: print(f"  WARN  {w}")
 for e in errors:   print(f"  ERR   {e}")
 

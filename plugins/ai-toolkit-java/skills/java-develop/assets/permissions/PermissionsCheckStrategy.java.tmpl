@@ -1,0 +1,20 @@
+package {{basePackage}}.permission;
+
+import {{basePackage}}.exception.ForbiddenException;
+import java.util.List;
+import org.jspecify.annotations.Nullable;
+
+public interface PermissionsCheckStrategy {
+
+    /**
+     * Adjust the parameters to the resource-id shape (permissions.md Phase 1 #3).
+     * Throws the checked {@code {{basePackage}}.exception.ForbiddenException} (exception-handling) when access is denied.
+     */
+    void verifyPermissions(final String resourceId) throws ForbiddenException;
+
+    List<CallerContext> supportedContexts();
+
+    default boolean canHandle(final @Nullable CallerContext callerContext) {
+        return callerContext != null && supportedContexts().contains(callerContext);
+    }
+}
